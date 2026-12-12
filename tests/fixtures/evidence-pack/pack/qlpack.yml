@@ -1,0 +1,5 @@
+# A stand-in for a private evidence pack: the file names cull's evidence
+# stages run (`cull.budget.STAGES`), with nothing in them. The tests' fake
+# `codeql` answers by file name.
+name: example/evidence-stub
+version: 0.0.1

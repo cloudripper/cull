@@ -1,0 +1,89 @@
+# Tests, then the shipped packs compiled against a CodeQL bundle and run on
+# the vulnerable sample: the example pack must find its three bugs.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.13"]
+        os: [ubuntu-latest]
+        include:
+          # Python 3.9 is past end of life and ubuntu-latest no longer ships it;
+          # cull-core 1.x still supports it, so test it on the last runner that does
+          - python: "3.9"
+            os: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e . pytest
+      - run: python -m pytest -q tests
+
+  codeql:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        codeql: ["2.27.6"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: CodeQL bundle ${{ matrix.codeql }}
+        uses: actions/cache@v4
+        id: bundle
+        with:
+          path: ~/codeql-${{ matrix.codeql }}
+          key: codeql-bundle-${{ matrix.codeql }}
+      - if: steps.bundle.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/codeql-${{ matrix.codeql }}
+          curl -sSL -o bundle.tar.zst \
+            https://github.com/github/codeql-action/releases/download/codeql-bundle-v${{ matrix.codeql }}/codeql-bundle-linux64.tar.zst
+          tar --zstd -xf bundle.tar.zst -C ~/codeql-${{ matrix.codeql }}
+          rm bundle.tar.zst
+      - name: Compile the example pack, resolve the standard suites
+        run: |
+          CQ=~/codeql-${{ matrix.codeql }}/codeql/codeql
+          $CQ version --format=terse | grep -Fx '${{ matrix.codeql }}'
+          $CQ query compile --check-only --threads=0 src/cull/qlpacks/example-cpp
+          $CQ resolve queries src/cull/qlpacks/standard/cpp-security-extended.qls > /dev/null
+          $CQ resolve queries src/cull/qlpacks/standard/java-security-extended.qls > /dev/null
+      - name: Offline release, installed with no index
+        run: |
+          python tools/offline_release.py --out dist/offline \
+            --codeql ~/codeql-${{ matrix.codeql }}/codeql/codeql
+          python -m venv /tmp/offline
+          PYTHON=/tmp/offline/bin/python sh dist/offline/install.sh
+      - name: Fetch a home, then check and scan offline from a moved copy
+        run: |
+          export CULL_CODEQL_HOME=~/codeql-${{ matrix.codeql }}/codeql
+          /tmp/offline/bin/cull fetch --home /tmp/home --lock /tmp/cull.lock --strict
+          /tmp/offline/bin/cull fetch --home /tmp/home --lock /tmp/cull.lock --locked --strict
+          mv /tmp/home /tmp/moved-home
+          /tmp/offline/bin/cull check --offline --strict --home /tmp/moved-home
+          /tmp/offline/bin/cull version --json --offline --home /tmp/moved-home
+          /tmp/offline/bin/cull scan --offline --home /tmp/moved-home --build make \
+            --format json --exit-zero --out /tmp/sample.json examples/vulnerable-sample
+          /tmp/offline/bin/python - <<'PY'
+          import json
+          doc = json.load(open("/tmp/sample.json"))
+          rules = {f.get("mechanism") for f in doc["findings"]}
+          want = {"cull-example/cpp/unchecked-copy-length",
+                  "cull-example/cpp/overflowing-allocation-size",
+                  "cull-example/cpp/path-traversal"}
+          assert want <= rules, sorted(r for r in rules if r)
+          print("the example pack found all three: %s" % ", ".join(sorted(want)))
+          PY

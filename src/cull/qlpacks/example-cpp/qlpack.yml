@@ -1,0 +1,15 @@
+# An example of a pack cull runs: three well-known bug classes, each a
+# short taint-tracking query over CodeQL's standard C/C++ library. It shows
+# the shape of a pack; for coverage, run GitHub's suites (on by default) or
+# add your own packs (docs/extending.md).
+name: cull/example-cpp
+version: 1.0.0
+defaultSuiteFile: example-cpp.qls
+dependencies:
+  codeql/cpp-all: "*"
+# How cull runs this pack. Keys in a cull configuration override these.
+cull:
+  api: 1
+  kind: candidates
+  language: cpp
+  default: true

@@ -1,0 +1,1177 @@
+{
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "CodeQL",
+     "organization": "GitHub",
+     "semanticVersion": "2.25.6",
+     "notifications": [
+      {
+       "id": "cpp/baseline/expected-extracted-files",
+       "name": "cpp/baseline/expected-extracted-files",
+       "shortDescription": {
+        "text": "Expected extracted files"
+       },
+       "fullDescription": {
+        "text": "Files appearing in the source archive that are expected to be extracted."
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       },
+       "properties": {
+        "tags": [
+         "expected-extracted-files",
+         "telemetry"
+        ]
+       }
+      },
+      {
+       "id": "cli/file-coverage-baseline",
+       "name": "cli/file-coverage-baseline",
+       "shortDescription": {
+        "text": "File coverage baseline telemetry"
+       },
+       "fullDescription": {
+        "text": "File coverage baseline telemetry"
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       }
+      },
+      {
+       "id": "cli/platform",
+       "name": "cli/platform",
+       "shortDescription": {
+        "text": "Platform"
+       },
+       "fullDescription": {
+        "text": "Platform"
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       }
+      },
+      {
+       "id": "cpp/extractor/platform",
+       "name": "cpp/extractor/platform",
+       "shortDescription": {
+        "text": "C++ extractor platform telemetry"
+       },
+       "fullDescription": {
+        "text": "C++ extractor platform telemetry"
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       }
+      },
+      {
+       "id": "cpp/extractor/summary",
+       "name": "cpp/extractor/summary",
+       "shortDescription": {
+        "text": "C++ extractor telemetry"
+       },
+       "fullDescription": {
+        "text": "C++ extractor telemetry"
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       }
+      }
+     ],
+     "rules": [
+      {
+       "id": "cull/cpp/cwe-787/write-evidence",
+       "name": "cull/cpp/cwe-787/write-evidence",
+       "shortDescription": {
+        "text": "Write evidence for cull's layer 2 (one JSON object per write)"
+       },
+       "fullDescription": {
+        "text": "Everything cull's arithmetic needs about a write, read from the database instead of from the function's text: the destination decomposed into an object and a byte offset, that object's capacity (declared array, allocation size, trailing member), the extent of the write, the comparisons that dominate it, the type of every symbol involved, and the range analysis' bounds. This is evidence for cull's layer 2, not an alert."
+       },
+       "defaultConfiguration": {
+        "enabled": true,
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "cull",
+         "external/cwe/cwe-787"
+        ],
+        "description": "Everything cull's arithmetic needs about a write, read from the\n              database instead of from the function's text: the destination\n              decomposed into an object and a byte offset, that object's\n              capacity (declared array, allocation size, trailing member), the\n              extent of the write, the comparisons that dominate it, the type\n              of every symbol involved, and the range analysis' bounds. This\n              is evidence for cull's layer 2, not an alert.",
+        "id": "cull/cpp/cwe-787/write-evidence",
+        "kind": "problem",
+        "name": "Write evidence for cull's layer 2 (one JSON object per write)",
+        "precision": "low",
+        "problem.severity": "recommendation"
+       }
+      },
+      {
+       "id": "cull/cpp/cwe-787/taint-path",
+       "name": "cull/cpp/cwe-787/taint-path",
+       "shortDescription": {
+        "text": "Write whose bounds external input decides (cull reachability)"
+       },
+       "fullDescription": {
+        "text": "A write cull models whose index, length, offset or loop bound is reached by external input: a read of a file, socket or argument, a byte read, the fuzz harness' data, or a member some store fills with input. This orders cull's list; it decides nothing."
+       },
+       "defaultConfiguration": {
+        "enabled": true,
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "cull",
+         "external/cwe/cwe-787"
+        ],
+        "description": "A write cull models whose index, length, offset or loop bound\n              is reached by external input: a read of a file, socket or\n              argument, a byte read, the fuzz harness' data, or a member some\n              store fills with input. This orders cull's list; it decides\n              nothing.",
+        "id": "cull/cpp/cwe-787/taint-path",
+        "kind": "problem",
+        "name": "Write whose bounds external input decides (cull reachability)",
+        "precision": "medium",
+        "problem.severity": "warning",
+        "security-severity": "9.3"
+       }
+      },
+      {
+       "id": "cull/cpp/cwe-787/taint-steps",
+       "name": "cull/cpp/cwe-787/taint-steps",
+       "shortDescription": {
+        "text": "Steps from external input to a write's bounds (cull flow steps)"
+       },
+       "fullDescription": {
+        "text": "The data-flow steps from a read of external input to the index, length, offset or loop bound of a write cull models."
+       },
+       "defaultConfiguration": {
+        "enabled": true,
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "cull",
+         "external/cwe/cwe-787"
+        ],
+        "description": "The data-flow steps from a read of external input to the index, length, offset or loop bound of a write cull models.",
+        "id": "cull/cpp/cwe-787/taint-steps",
+        "kind": "path-problem",
+        "name": "Steps from external input to a write's bounds (cull flow steps)",
+        "precision": "medium",
+        "problem.severity": "warning"
+       }
+      }
+     ]
+    }
+   },
+   "results": [
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "ruleIndex": 0,
+     "rule": {
+      "id": "cull/cpp/cwe-787/write-evidence",
+      "index": 0
+     },
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"ncompare read\", \"callee\": \"strncmp\", \"sink_text\": \"strncmp(__cast<const char *>(tag), __strlit(4), 4)\", \"function\": \"good_byte_strncmp\", \"function_line\": 106, \"function_end_line\": 110, \"path\": \"reads.c\", \"line\": 109, \"col\": 35, \"dest_expr\": \"tag\", \"base_expr\": \"tag\", \"base_kind\": \"local\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[{{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 8, \"elem_size\": 1, \"decl\": \"tag: unsigned char\\[8\\]\", \"trailing\": false, \"same_function\": true}}\\], \"capacity_symbols\": \\[\\], \"length_expr\": \"4\", \"length_bounds\": null, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": null, \"index_bounds\": null, \"index_symbols\": \\[\\], \"store_size\": null, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 109,
+         "startColumn": 35,
+         "endColumn": 38
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "a02ef6c059f15a09:1",
+      "primaryLocationStartColumnFingerprint": "30"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "ruleIndex": 0,
+     "rule": {
+      "id": "cull/cpp/cwe-787/write-evidence",
+      "index": 0
+     },
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"compare read\", \"callee\": \"strstr\", \"sink_text\": \"strstr(__cast<const char *>(buf), __strlit(3))\", \"function\": \"byte_strstr\", \"function_line\": 100, \"function_end_line\": 103, \"path\": \"reads.c\", \"line\": 102, \"col\": 34, \"dest_expr\": \"buf\", \"base_expr\": \"buf\", \"base_kind\": \"parameter\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[\\], \"capacity_symbols\": \\[\\], \"length_expr\": null, \"length_bounds\": null, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": null, \"index_bounds\": null, \"index_symbols\": \\[\\], \"store_size\": null, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 102,
+         "startColumn": 34,
+         "endColumn": 37
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "203ca367b3ed012d:1",
+      "primaryLocationStartColumnFingerprint": "29"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "ruleIndex": 0,
+     "rule": {
+      "id": "cull/cpp/cwe-787/write-evidence",
+      "index": 0
+     },
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"compare read\", \"callee\": \"strcmp\", \"sink_text\": \"strcmp(__cast<const char *>(b->data), __strlit(5))\", \"function\": \"byte_strcmp\", \"function_line\": 93, \"function_end_line\": 96, \"path\": \"reads.c\", \"line\": 95, \"col\": 37, \"dest_expr\": \"b->data\", \"base_expr\": \"b->data\", \"base_kind\": \"member\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[\\], \"capacity_symbols\": \\[\\], \"length_expr\": null, \"length_bounds\": null, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": null, \"index_bounds\": null, \"index_symbols\": \\[\\], \"store_size\": null, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 95,
+         "startColumn": 37,
+         "endColumn": 41
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "fb2fce1a9fb7b9fe:1",
+      "primaryLocationStartColumnFingerprint": "32"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "ruleIndex": 0,
+     "rule": {
+      "id": "cull/cpp/cwe-787/write-evidence",
+      "index": 0
+     },
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"indexed load\", \"callee\": \"\", \"sink_text\": \"m\\[2\\]\\[3\\]\", \"function\": \"not_reads\", \"function_line\": 80, \"function_end_line\": 87, \"path\": \"reads.c\", \"line\": 86, \"col\": 37, \"dest_expr\": \"m\\[2\\]\", \"base_expr\": \"m\", \"base_kind\": \"local\", \"offset_expr\": \"(0) + (2) * 16\", \"offset_symbols\": \\[\\], \"capacities\": \\[{{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 48, \"elem_size\": 16, \"decl\": \"m: int\\[3\\]\\[4\\]\", \"trailing\": false, \"same_function\": true}}\\], \"capacity_symbols\": \\[\\], \"length_expr\": null, \"length_bounds\": null, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": \"3\", \"index_bounds\": {{\"lower\": 3, \"upper\": 3, \"type_size\": 4, \"unsigned\": false}}, \"index_symbols\": \\[\\], \"store_size\": 4, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 86,
+         "startColumn": 37,
+         "endColumn": 44
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "b6e915dede9de9e2:1",
+      "primaryLocationStartColumnFingerprint": "32"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "ruleIndex": 0,
+     "rule": {
+      "id": "cull/cpp/cwe-787/write-evidence",
+      "index": 0
+     },
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"indexed load\", \"callee\": \"\", \"sink_text\": \"p\\[7\\]\", \"function\": \"good_heap\", \"function_line\": 72, \"function_end_line\": 78, \"path\": \"reads.c\", \"line\": 75, \"col\": 14, \"dest_expr\": \"p\", \"base_expr\": \"p\", \"base_kind\": \"local\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[{{\"kind\": \"allocation\", \"storage\": \"heap\", \"size_expr\": \"8\", \"size_bounds\": null, \"size_mult\": 1, \"cap_bytes\": 8, \"elem_size\": 1, \"alloc_type\": \"char\", \"base_type\": \"char\", \"decl\": \"call to malloc at reads.c:74\", \"trailing\": false, \"same_function\": true, \"binding\": null, \"base_offset\": 0}}\\], \"capacity_symbols\": \\[\\], \"length_expr\": null, \"length_bounds\": null, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": \"7\", \"index_bounds\": {{\"lower\": 7, \"upper\": 7, \"type_size\": 4, \"unsigned\": false}}, \"index_symbols\": \\[\\], \"store_size\": 1, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 75,
+         "startColumn": 14,
+         "endColumn": 18
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "eae48ca0184e152c:1",
+      "primaryLocationStartColumnFingerprint": "9"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "ruleIndex": 0,
+     "rule": {
+      "id": "cull/cpp/cwe-787/write-evidence",
+      "index": 0
+     },
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"bulk\", \"callee\": \"memcpy\", \"sink_text\": \"memcpy(out, buf, 16)\", \"function\": \"good_bulk_source\", \"function_line\": 66, \"function_end_line\": 70, \"path\": \"reads.c\", \"line\": 69, \"col\": 5, \"dest_expr\": \"out\", \"base_expr\": \"out\", \"base_kind\": \"parameter\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[\\], \"capacity_symbols\": \\[\\], \"length_expr\": \"16\", \"length_bounds\": null, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": null, \"index_bounds\": null, \"index_symbols\": \\[\\], \"store_size\": null, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 69,
+         "startColumn": 5,
+         "endColumn": 11
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "203a71b7279922c1:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "ruleIndex": 0,
+     "rule": {
+      "id": "cull/cpp/cwe-787/write-evidence",
+      "index": 0
+     },
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"bulk read\", \"callee\": \"memcpy\", \"sink_text\": \"memcpy(out, buf, 16)\", \"function\": \"good_bulk_source\", \"function_line\": 66, \"function_end_line\": 70, \"path\": \"reads.c\", \"line\": 69, \"col\": 17, \"dest_expr\": \"buf\", \"base_expr\": \"buf\", \"base_kind\": \"local\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[{{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 16, \"elem_size\": 1, \"decl\": \"buf: char\\[16\\]\", \"trailing\": false, \"same_function\": true}}\\], \"capacity_symbols\": \\[\\], \"length_expr\": \"16\", \"length_bounds\": null, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": null, \"index_bounds\": null, \"index_symbols\": \\[\\], \"store_size\": null, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 69,
+         "startColumn": 17,
+         "endColumn": 20
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "203a71b7279922c1:1",
+      "primaryLocationStartColumnFingerprint": "12"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "ruleIndex": 0,
+     "rule": {
+      "id": "cull/cpp/cwe-787/write-evidence",
+      "index": 0
+     },
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"indexed load\", \"callee\": \"\", \"sink_text\": \"a\\[i\\]\", \"function\": \"good_loop\", \"function_line\": 59, \"function_end_line\": 64, \"path\": \"reads.c\", \"line\": 62, \"col\": 39, \"dest_expr\": \"a\", \"base_expr\": \"a\", \"base_kind\": \"local\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[{{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 40, \"elem_size\": 4, \"decl\": \"a: int\\[10\\]\", \"trailing\": false, \"same_function\": true}}\\], \"capacity_symbols\": \\[\\], \"length_expr\": null, \"length_bounds\": null, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": \"i\", \"index_bounds\": {{\"lower\": 0, \"upper\": 9, \"type_size\": 4, \"unsigned\": false}}, \"index_symbols\": \\[{{\"name\": \"i\", \"type\": \"int\", \"size\": 4, \"unsigned\": false}}\\], \"store_size\": 4, \"guards\": \\[{{\"lhs\": \"i\", \"op\": \"<\", \"rhs\": \"10\", \"holds\": true, \"line\": 62}}\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 62,
+         "startColumn": 39,
+         "endColumn": 43
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "8c3af6e130697bb6:1",
+      "primaryLocationStartColumnFingerprint": "34"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "ruleIndex": 0,
+     "rule": {
+      "id": "cull/cpp/cwe-787/write-evidence",
+      "index": 0
+     },
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"indexed load\", \"callee\": \"\", \"sink_text\": \"a\\[i\\]\", \"function\": \"good_guarded\", \"function_line\": 52, \"function_end_line\": 57, \"path\": \"reads.c\", \"line\": 56, \"col\": 12, \"dest_expr\": \"a\", \"base_expr\": \"a\", \"base_kind\": \"local\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[{{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 40, \"elem_size\": 4, \"decl\": \"a: int\\[10\\]\", \"trailing\": false, \"same_function\": true}}\\], \"capacity_symbols\": \\[\\], \"length_expr\": null, \"length_bounds\": null, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": \"i\", \"index_bounds\": {{\"lower\": 0, \"upper\": 9, \"type_size\": 4, \"unsigned\": false}}, \"index_symbols\": \\[{{\"name\": \"i\", \"type\": \"int\", \"size\": 4, \"unsigned\": false}}\\], \"store_size\": 4, \"guards\": \\[{{\"lhs\": \"i\", \"op\": \"<\", \"rhs\": \"0\", \"holds\": false, \"line\": 55}}, {{\"lhs\": \"i\", \"op\": \">=\", \"rhs\": \"10\", \"holds\": false, \"line\": 55}}\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 56,
+         "startColumn": 12,
+         "endColumn": 16
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "539d942e7953f4da:1",
+      "primaryLocationStartColumnFingerprint": "7"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "ruleIndex": 0,
+     "rule": {
+      "id": "cull/cpp/cwe-787/write-evidence",
+      "index": 0
+     },
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"indexed load\", \"callee\": \"\", \"sink_text\": \"a\\[9\\]\", \"function\": \"good_index\", \"function_line\": 46, \"function_end_line\": 50, \"path\": \"reads.c\", \"line\": 49, \"col\": 12, \"dest_expr\": \"a\", \"base_expr\": \"a\", \"base_kind\": \"local\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[{{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 40, \"elem_size\": 4, \"decl\": \"a: int\\[10\\]\", \"trailing\": false, \"same_function\": true}}\\], \"capacity_symbols\": \\[\\], \"length_expr\": null, \"length_bounds\": null, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": \"9\", \"index_bounds\": {{\"lower\": 9, \"upper\": 9, \"type_size\": 4, \"unsigned\": false}}, \"index_symbols\": \\[\\], \"store_size\": 4, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 49,
+         "startColumn": 12,
+         "endColumn": 16
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "5dbf09cff7eba686:1",
+      "primaryLocationStartColumnFingerprint": "7"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "ruleIndex": 0,
+     "rule": {
+      "id": "cull/cpp/cwe-787/write-evidence",
+      "index": 0
+     },
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"read\", \"callee\": \"read\", \"sink_text\": \"read(fd, rec, 64)\", \"function\": \"heartbleed\", \"function_line\": 37, \"function_end_line\": 44, \"path\": \"reads.c\", \"line\": 41, \"col\": 9, \"dest_expr\": \"rec\", \"base_expr\": \"rec\", \"base_kind\": \"local\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[{{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 64, \"elem_size\": 1, \"decl\": \"rec: unsigned char\\[64\\]\", \"trailing\": false, \"same_function\": true}}\\], \"capacity_symbols\": \\[\\], \"length_expr\": \"64\", \"length_bounds\": {{\"lower\": 64, \"upper\": 64, \"type_size\": 8, \"unsigned\": true}}, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": null, \"index_bounds\": null, \"index_symbols\": \\[\\], \"store_size\": null, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 41,
+         "startColumn": 9,
+         "endColumn": 13
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "af91c309576d21a1:1",
+      "primaryLocationStartColumnFingerprint": "4"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "ruleIndex": 0,
+     "rule": {
+      "id": "cull/cpp/cwe-787/write-evidence",
+      "index": 0
+     },
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"indexed load\", \"callee\": \"\", \"sink_text\": \"rec\\[1\\]\", \"function\": \"heartbleed\", \"function_line\": 37, \"function_end_line\": 44, \"path\": \"reads.c\", \"line\": 42, \"col\": 33, \"dest_expr\": \"rec\", \"base_expr\": \"rec\", \"base_kind\": \"local\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[{{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 64, \"elem_size\": 1, \"alloc_type\": \"unsigned char\", \"base_type\": \"unsigned char\", \"decl\": \"rec: unsigned char\\[64\\]\", \"trailing\": false, \"same_function\": true, \"base_offset\": 0}}, {{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 64, \"elem_size\": 1, \"decl\": \"rec: unsigned char\\[64\\]\", \"trailing\": false, \"same_function\": true}}\\], \"capacity_symbols\": \\[\\], \"length_expr\": null, \"length_bounds\": null, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": \"1\", \"index_bounds\": {{\"lower\": 1, \"upper\": 1, \"type_size\": 4, \"unsigned\": false}}, \"index_symbols\": \\[\\], \"store_size\": 1, \"guards\": \\[{{\"lhs\": \"read(...)\", \"op\": \"<\", \"rhs\": \"3\", \"holds\": false, \"line\": 41}}\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 42,
+         "startColumn": 33,
+         "endColumn": 39
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "e5804530d2dcd132:1",
+      "primaryLocationStartColumnFingerprint": "28"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "ruleIndex": 0,
+     "rule": {
+      "id": "cull/cpp/cwe-787/write-evidence",
+      "index": 0
+     },
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"indexed load\", \"callee\": \"\", \"sink_text\": \"rec\\[2\\]\", \"function\": \"heartbleed\", \"function_line\": 37, \"function_end_line\": 44, \"path\": \"reads.c\", \"line\": 42, \"col\": 48, \"dest_expr\": \"rec\", \"base_expr\": \"rec\", \"base_kind\": \"local\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[{{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 64, \"elem_size\": 1, \"alloc_type\": \"unsigned char\", \"base_type\": \"unsigned char\", \"decl\": \"rec: unsigned char\\[64\\]\", \"trailing\": false, \"same_function\": true, \"base_offset\": 0}}, {{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 64, \"elem_size\": 1, \"decl\": \"rec: unsigned char\\[64\\]\", \"trailing\": false, \"same_function\": true}}\\], \"capacity_symbols\": \\[\\], \"length_expr\": null, \"length_bounds\": null, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": \"2\", \"index_bounds\": {{\"lower\": 2, \"upper\": 2, \"type_size\": 4, \"unsigned\": false}}, \"index_symbols\": \\[\\], \"store_size\": 1, \"guards\": \\[{{\"lhs\": \"read(...)\", \"op\": \"<\", \"rhs\": \"3\", \"holds\": false, \"line\": 41}}\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 42,
+         "startColumn": 48,
+         "endColumn": 54
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "e5804530d2dcd132:1",
+      "primaryLocationStartColumnFingerprint": "43"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "ruleIndex": 0,
+     "rule": {
+      "id": "cull/cpp/cwe-787/write-evidence",
+      "index": 0
+     },
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"bulk\", \"callee\": \"memcpy\", \"sink_text\": \"memcpy(bp, (rec + 3), payload)\", \"function\": \"heartbleed\", \"function_line\": 37, \"function_end_line\": 44, \"path\": \"reads.c\", \"line\": 43, \"col\": 5, \"dest_expr\": \"bp\", \"base_expr\": \"bp\", \"base_kind\": \"parameter\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[\\], \"capacity_symbols\": \\[\\], \"length_expr\": \"payload\", \"length_bounds\": null, \"length_symbols\": \\[{{\"name\": \"payload\", \"type\": \"unsigned short\", \"size\": 2, \"unsigned\": true}}\\], \"source_expr\": null, \"index_expr\": null, \"index_bounds\": null, \"index_symbols\": \\[\\], \"store_size\": null, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 43,
+         "startColumn": 5,
+         "endColumn": 11
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "a9e1ce817f463e89:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "ruleIndex": 0,
+     "rule": {
+      "id": "cull/cpp/cwe-787/write-evidence",
+      "index": 0
+     },
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"bulk read\", \"callee\": \"memcpy\", \"sink_text\": \"memcpy(bp, (rec + 3), payload)\", \"function\": \"heartbleed\", \"function_line\": 37, \"function_end_line\": 44, \"path\": \"reads.c\", \"line\": 43, \"col\": 16, \"dest_expr\": \"(rec + 3)\", \"base_expr\": \"rec\", \"base_kind\": \"local\", \"offset_expr\": \"(0) + (3) * 1\", \"offset_symbols\": \\[\\], \"capacities\": \\[{{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 64, \"elem_size\": 1, \"alloc_type\": \"unsigned char\", \"base_type\": \"unsigned char\", \"decl\": \"rec: unsigned char\\[64\\]\", \"trailing\": false, \"same_function\": true, \"base_offset\": 0}}, {{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 64, \"elem_size\": 1, \"decl\": \"rec: unsigned char\\[64\\]\", \"trailing\": false, \"same_function\": true}}\\], \"capacity_symbols\": \\[\\], \"length_expr\": \"payload\", \"length_bounds\": null, \"length_symbols\": \\[{{\"name\": \"payload\", \"type\": \"unsigned short\", \"size\": 2, \"unsigned\": true}}\\], \"source_expr\": null, \"index_expr\": null, \"index_bounds\": null, \"index_symbols\": \\[\\], \"store_size\": null, \"guards\": \\[{{\"lhs\": \"read(...)\", \"op\": \"<\", \"rhs\": \"3\", \"holds\": false, \"line\": 41}}\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 43,
+         "startColumn": 16,
+         "endColumn": 23
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "a9e1ce817f463e89:1",
+      "primaryLocationStartColumnFingerprint": "11"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "ruleIndex": 0,
+     "rule": {
+      "id": "cull/cpp/cwe-787/write-evidence",
+      "index": 0
+     },
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"bulk read\", \"callee\": \"memcmp\", \"sink_text\": \"memcmp(key, other, 20)\", \"function\": \"bad_memcmp\", \"function_line\": 31, \"function_end_line\": 35, \"path\": \"reads.c\", \"line\": 34, \"col\": 19, \"dest_expr\": \"key\", \"base_expr\": \"key\", \"base_kind\": \"local\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[{{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 16, \"elem_size\": 1, \"decl\": \"key: char\\[16\\]\", \"trailing\": false, \"same_function\": true}}\\], \"capacity_symbols\": \\[\\], \"length_expr\": \"20\", \"length_bounds\": null, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": null, \"index_bounds\": null, \"index_symbols\": \\[\\], \"store_size\": null, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 34,
+         "startColumn": 19,
+         "endColumn": 22
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "33b934167ebc2193:1",
+      "primaryLocationStartColumnFingerprint": "14"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "ruleIndex": 0,
+     "rule": {
+      "id": "cull/cpp/cwe-787/write-evidence",
+      "index": 0
+     },
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"bulk read\", \"callee\": \"memcmp\", \"sink_text\": \"memcmp(key, other, 20)\", \"function\": \"bad_memcmp\", \"function_line\": 31, \"function_end_line\": 35, \"path\": \"reads.c\", \"line\": 34, \"col\": 24, \"dest_expr\": \"other\", \"base_expr\": \"other\", \"base_kind\": \"parameter\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[\\], \"capacity_symbols\": \\[\\], \"length_expr\": \"20\", \"length_bounds\": null, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": null, \"index_bounds\": null, \"index_symbols\": \\[\\], \"store_size\": null, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 34,
+         "startColumn": 24,
+         "endColumn": 29
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "33b934167ebc2193:1",
+      "primaryLocationStartColumnFingerprint": "19"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "ruleIndex": 0,
+     "rule": {
+      "id": "cull/cpp/cwe-787/write-evidence",
+      "index": 0
+     },
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"pointer load\", \"callee\": \"\", \"sink_text\": \"*(arr + 5)\", \"function\": \"bad_pointer_arith\", \"function_line\": 25, \"function_end_line\": 29, \"path\": \"reads.c\", \"line\": 28, \"col\": 12, \"dest_expr\": \"(arr + 5)\", \"base_expr\": \"arr\", \"base_kind\": \"local\", \"offset_expr\": \"(0) + (5) * 4\", \"offset_symbols\": \\[\\], \"capacities\": \\[{{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 16, \"elem_size\": 4, \"decl\": \"arr: int\\[4\\]\", \"trailing\": false, \"same_function\": true}}\\], \"capacity_symbols\": \\[\\], \"length_expr\": null, \"length_bounds\": null, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": null, \"index_bounds\": null, \"index_symbols\": \\[\\], \"store_size\": 4, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 28,
+         "startColumn": 12,
+         "endColumn": 22
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "1956a3773f2fa92a:1",
+      "primaryLocationStartColumnFingerprint": "7"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "ruleIndex": 0,
+     "rule": {
+      "id": "cull/cpp/cwe-787/write-evidence",
+      "index": 0
+     },
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"indexed load\", \"callee\": \"\", \"sink_text\": \"p\\[8\\]\", \"function\": \"bad_heap\", \"function_line\": 17, \"function_end_line\": 23, \"path\": \"reads.c\", \"line\": 20, \"col\": 14, \"dest_expr\": \"p\", \"base_expr\": \"p\", \"base_kind\": \"local\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[{{\"kind\": \"allocation\", \"storage\": \"heap\", \"size_expr\": \"8\", \"size_bounds\": null, \"size_mult\": 1, \"cap_bytes\": 8, \"elem_size\": 1, \"alloc_type\": \"char\", \"base_type\": \"char\", \"decl\": \"call to malloc at reads.c:19\", \"trailing\": false, \"same_function\": true, \"binding\": null, \"base_offset\": 0}}\\], \"capacity_symbols\": \\[\\], \"length_expr\": null, \"length_bounds\": null, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": \"8\", \"index_bounds\": {{\"lower\": 8, \"upper\": 8, \"type_size\": 4, \"unsigned\": false}}, \"index_symbols\": \\[\\], \"store_size\": 1, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 20,
+         "startColumn": 14,
+         "endColumn": 18
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "90fbc3471364c940:1",
+      "primaryLocationStartColumnFingerprint": "9"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "ruleIndex": 0,
+     "rule": {
+      "id": "cull/cpp/cwe-787/write-evidence",
+      "index": 0
+     },
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"bulk\", \"callee\": \"memcpy\", \"sink_text\": \"memcpy(out, buf, 32)\", \"function\": \"bad_bulk_source\", \"function_line\": 11, \"function_end_line\": 15, \"path\": \"reads.c\", \"line\": 14, \"col\": 5, \"dest_expr\": \"out\", \"base_expr\": \"out\", \"base_kind\": \"parameter\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[\\], \"capacity_symbols\": \\[\\], \"length_expr\": \"32\", \"length_bounds\": null, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": null, \"index_bounds\": null, \"index_symbols\": \\[\\], \"store_size\": null, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 14,
+         "startColumn": 5,
+         "endColumn": 11
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "807a88318df0e635:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "ruleIndex": 0,
+     "rule": {
+      "id": "cull/cpp/cwe-787/write-evidence",
+      "index": 0
+     },
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"bulk read\", \"callee\": \"memcpy\", \"sink_text\": \"memcpy(out, buf, 32)\", \"function\": \"bad_bulk_source\", \"function_line\": 11, \"function_end_line\": 15, \"path\": \"reads.c\", \"line\": 14, \"col\": 17, \"dest_expr\": \"buf\", \"base_expr\": \"buf\", \"base_kind\": \"local\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[{{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 16, \"elem_size\": 1, \"decl\": \"buf: char\\[16\\]\", \"trailing\": false, \"same_function\": true}}\\], \"capacity_symbols\": \\[\\], \"length_expr\": \"32\", \"length_bounds\": null, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": null, \"index_bounds\": null, \"index_symbols\": \\[\\], \"store_size\": null, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 14,
+         "startColumn": 17,
+         "endColumn": 20
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "807a88318df0e635:1",
+      "primaryLocationStartColumnFingerprint": "12"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "ruleIndex": 0,
+     "rule": {
+      "id": "cull/cpp/cwe-787/write-evidence",
+      "index": 0
+     },
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"indexed load\", \"callee\": \"\", \"sink_text\": \"a\\[12\\]\", \"function\": \"bad_index\", \"function_line\": 5, \"function_end_line\": 9, \"path\": \"reads.c\", \"line\": 8, \"col\": 12, \"dest_expr\": \"a\", \"base_expr\": \"a\", \"base_kind\": \"local\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[{{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 40, \"elem_size\": 4, \"decl\": \"a: int\\[10\\]\", \"trailing\": false, \"same_function\": true}}\\], \"capacity_symbols\": \\[\\], \"length_expr\": null, \"length_bounds\": null, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": \"12\", \"index_bounds\": {{\"lower\": 12, \"upper\": 12, \"type_size\": 4, \"unsigned\": false}}, \"index_symbols\": \\[\\], \"store_size\": 4, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 8,
+         "startColumn": 12,
+         "endColumn": 17
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "9bcc2e1d194cdc96:1",
+      "primaryLocationStartColumnFingerprint": "7"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/taint-path",
+     "ruleIndex": 1,
+     "rule": {
+      "id": "cull/cpp/cwe-787/taint-path",
+      "index": 1
+     },
+     "message": {
+      "text": "cull reachability: external input decides the bounds of this bulk."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 43,
+         "startColumn": 5,
+         "endColumn": 11
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "a9e1ce817f463e89:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/taint-path",
+     "ruleIndex": 1,
+     "rule": {
+      "id": "cull/cpp/cwe-787/taint-path",
+      "index": 1
+     },
+     "message": {
+      "text": "cull reachability: external input decides the bounds of this bulk read."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 43,
+         "startColumn": 16,
+         "endColumn": 23
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "a9e1ce817f463e89:1",
+      "primaryLocationStartColumnFingerprint": "11"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/taint-steps",
+     "ruleIndex": 2,
+     "rule": {
+      "id": "cull/cpp/cwe-787/taint-steps",
+      "index": 2
+     },
+     "message": {
+      "text": "{{\"operand\": \"payload\", \"source\": \"read output argument\", \"reachability\": \"input\"}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 43,
+         "startColumn": 5,
+         "endColumn": 11
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "a9e1ce817f463e89:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     },
+     "codeFlows": [
+      {
+       "threadFlows": [
+        {
+         "locations": [
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "reads.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 41,
+              "startColumn": 18,
+              "endColumn": 21
+             }
+            },
+            "message": {
+             "text": "read output argument"
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "reads.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 42,
+              "startColumn": 5,
+              "endColumn": 55
+             }
+            },
+            "message": {
+             "text": "... = ..."
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "reads.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 43,
+              "startColumn": 25,
+              "endColumn": 32
+             }
+            },
+            "message": {
+             "text": "payload"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 41,
+         "startColumn": 18,
+         "endColumn": 21
+        }
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 43,
+         "startColumn": 25,
+         "endColumn": 32
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/taint-steps",
+     "ruleIndex": 2,
+     "rule": {
+      "id": "cull/cpp/cwe-787/taint-steps",
+      "index": 2
+     },
+     "message": {
+      "text": "{{\"operand\": \"payload\", \"source\": \"read output argument\", \"reachability\": \"input\"}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 43,
+         "startColumn": 16,
+         "endColumn": 23
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "a9e1ce817f463e89:1",
+      "primaryLocationStartColumnFingerprint": "11"
+     },
+     "codeFlows": [
+      {
+       "threadFlows": [
+        {
+         "locations": [
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "reads.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 41,
+              "startColumn": 18,
+              "endColumn": 21
+             }
+            },
+            "message": {
+             "text": "read output argument"
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "reads.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 42,
+              "startColumn": 5,
+              "endColumn": 55
+             }
+            },
+            "message": {
+             "text": "... = ..."
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "reads.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 43,
+              "startColumn": 25,
+              "endColumn": 32
+             }
+            },
+            "message": {
+             "text": "payload"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 41,
+         "startColumn": 18,
+         "endColumn": 21
+        }
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "reads.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 43,
+         "startColumn": 25,
+         "endColumn": 32
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "columnKind": "utf16CodeUnits",
+   "properties": {
+    "semmle.formatSpecifier": "sarif-latest"
+   }
+  }
+ ]
+}

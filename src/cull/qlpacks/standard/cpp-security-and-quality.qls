@@ -1,0 +1,3 @@
+- description: GitHub's C/C++ security-and-quality suite, from codeql/cpp-queries
+- import: codeql-suites/cpp-security-and-quality.qls
+  from: codeql/cpp-queries

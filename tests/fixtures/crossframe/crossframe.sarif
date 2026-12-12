@@ -1,0 +1,2083 @@
+{
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "CodeQL",
+     "organization": "GitHub",
+     "semanticVersion": "2.27.0",
+     "notifications": [
+      {
+       "id": "cpp/baseline/expected-extracted-files",
+       "name": "cpp/baseline/expected-extracted-files",
+       "shortDescription": {
+        "text": "Expected extracted files"
+       },
+       "fullDescription": {
+        "text": "Files appearing in the source archive that are expected to be extracted."
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       },
+       "properties": {
+        "tags": [
+         "expected-extracted-files",
+         "telemetry"
+        ]
+       }
+      },
+      {
+       "id": "cli/file-coverage-baseline",
+       "name": "cli/file-coverage-baseline",
+       "shortDescription": {
+        "text": "File coverage baseline telemetry"
+       },
+       "fullDescription": {
+        "text": "File coverage baseline telemetry"
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       }
+      },
+      {
+       "id": "cli/platform",
+       "name": "cli/platform",
+       "shortDescription": {
+        "text": "Platform"
+       },
+       "fullDescription": {
+        "text": "Platform"
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       }
+      },
+      {
+       "id": "cli/build-mode",
+       "name": "cli/build-mode",
+       "shortDescription": {
+        "text": "Database build mode"
+       },
+       "fullDescription": {
+        "text": "Database build mode"
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       }
+      },
+      {
+       "id": "cpp/autobuilder/buildless/mode-active",
+       "name": "cpp/autobuilder/buildless/mode-active",
+       "shortDescription": {
+        "text": "C/C++ was extracted with build-mode set to 'none'"
+       },
+       "fullDescription": {
+        "text": "C/C++ was extracted with build-mode set to 'none'"
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       }
+      },
+      {
+       "id": "cpp/autobuilder/summary",
+       "name": "cpp/autobuilder/summary",
+       "shortDescription": {
+        "text": "autobuild summary"
+       },
+       "fullDescription": {
+        "text": "autobuild summary"
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       }
+      },
+      {
+       "id": "cpp/extractor/platform",
+       "name": "cpp/extractor/platform",
+       "shortDescription": {
+        "text": "C++ extractor platform telemetry"
+       },
+       "fullDescription": {
+        "text": "C++ extractor platform telemetry"
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       }
+      },
+      {
+       "id": "cpp/bmn/standalone-extraction-started",
+       "name": "cpp/bmn/standalone-extraction-started",
+       "shortDescription": {
+        "text": "Standalone extraction started"
+       },
+       "fullDescription": {
+        "text": "Standalone extraction started"
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       }
+      },
+      {
+       "id": "cpp/bmn/overlay-information",
+       "name": "cpp/bmn/overlay-information",
+       "shortDescription": {
+        "text": "Overlay information"
+       },
+       "fullDescription": {
+        "text": "Overlay information"
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       }
+      },
+      {
+       "id": "cpp/bmn/platform-information",
+       "name": "cpp/bmn/platform-information",
+       "shortDescription": {
+        "text": "Platform information"
+       },
+       "fullDescription": {
+        "text": "Platform information"
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       }
+      },
+      {
+       "id": "cpp/bmn/compiler-information",
+       "name": "cpp/bmn/compiler-information",
+       "shortDescription": {
+        "text": "Compiler information"
+       },
+       "fullDescription": {
+        "text": "Compiler information"
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       }
+      },
+      {
+       "id": "cpp/bmn/folder-scan-information",
+       "name": "cpp/bmn/folder-scan-information",
+       "shortDescription": {
+        "text": "Folder scan information"
+       },
+       "fullDescription": {
+        "text": "Folder scan information"
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       }
+      },
+      {
+       "id": "cpp/bmn/extraction-information",
+       "name": "cpp/bmn/extraction-information",
+       "shortDescription": {
+        "text": "Extraction information"
+       },
+       "fullDescription": {
+        "text": "Extraction information"
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       }
+      },
+      {
+       "id": "cpp/bmn/standalone-extraction-completed",
+       "name": "cpp/bmn/standalone-extraction-completed",
+       "shortDescription": {
+        "text": "Standalone extraction completed"
+       },
+       "fullDescription": {
+        "text": "Standalone extraction completed"
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       }
+      },
+      {
+       "id": "cpp/extractor/summary",
+       "name": "cpp/extractor/summary",
+       "shortDescription": {
+        "text": "C++ extractor telemetry"
+       },
+       "fullDescription": {
+        "text": "C++ extractor telemetry"
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       }
+      }
+     ],
+     "rules": [
+      {
+       "id": "cull/cpp/cwe-787/entry-reach",
+       "name": "cull/cpp/cwe-787/entry-reach",
+       "shortDescription": {
+        "text": "Write reachable from a public entry point (cull reachability)"
+       },
+       "fullDescription": {
+        "text": "Whether attacker data can reach this write by CALLING this code, rather than by this code reading input itself. This is the library threat model, and without it a library has no measurable attack surface at all."
+       },
+       "defaultConfiguration": {
+        "enabled": true,
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "cull",
+         "external/cwe/cwe-787"
+        ],
+        "description": "Whether attacker data can reach this write by CALLING this code,\n              rather than by this code reading input itself. This is the\n              library threat model, and without it a library has no measurable\n              attack surface at all.",
+        "id": "cull/cpp/cwe-787/entry-reach",
+        "kind": "path-problem",
+        "name": "Write reachable from a public entry point (cull reachability)",
+        "precision": "low",
+        "problem.severity": "warning",
+        "security-severity": "8.0"
+       }
+      },
+      {
+       "id": "cull/cpp/cwe-787/taint-path",
+       "name": "cull/cpp/cwe-787/taint-path",
+       "shortDescription": {
+        "text": "Tainted buffer write (cull flow source)"
+       },
+       "fullDescription": {
+        "text": "The inter-procedural path from an untrusted source to a write sink cull's layer 2 can analyse. This is a candidate, not a finding: cull decides."
+       },
+       "defaultConfiguration": {
+        "enabled": true,
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "cull",
+         "external/cwe/cwe-787"
+        ],
+        "description": "The inter-procedural path from an untrusted source to a write\n              sink cull's layer 2 can analyse. This is a candidate, not a\n              finding: cull decides.",
+        "id": "cull/cpp/cwe-787/taint-path",
+        "kind": "path-problem",
+        "name": "Tainted buffer write (cull flow source)",
+        "precision": "medium",
+        "problem.severity": "warning",
+        "security-severity": "9.3"
+       }
+      },
+      {
+       "id": "cull/cpp/cwe-787/alloc-provenance",
+       "name": "cull/cpp/cwe-787/alloc-provenance",
+       "shortDescription": {
+        "text": "Allocation provenance for a write destination (cull evidence)"
+       },
+       "fullDescription": {
+        "text": "Where the destination buffer of a write sink was allocated, how big it is, and whether that allocation is in the same frame as the write. This is evidence for cull's layer 2, not an alert."
+       },
+       "defaultConfiguration": {
+        "enabled": true,
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "cull",
+         "external/cwe/cwe-787"
+        ],
+        "description": "Where the destination buffer of a write sink was allocated, how\n              big it is, and whether that allocation is in the same frame as\n              the write. This is evidence for cull's layer 2, not an alert.",
+        "id": "cull/cpp/cwe-787/alloc-provenance",
+        "kind": "problem",
+        "name": "Allocation provenance for a write destination (cull evidence)",
+        "precision": "low",
+        "problem.severity": "recommendation"
+       }
+      }
+     ]
+    },
+    "extensions": [
+     {
+      "name": "cull/cpp-cwe787",
+      "semanticVersion": "0.3.0+b750068f69bab5a37f7bc10a000acb9d4ef96aef",
+      "locations": [
+       {
+        "uri": "file:///CULL/queries/cpp-cwe787/",
+        "description": {
+         "text": "The QL pack root directory."
+        },
+        "properties": {
+         "tags": [
+          "CodeQL/LocalPackRoot"
+         ]
+        }
+       },
+       {
+        "uri": "file:///CULL/queries/cpp-cwe787/qlpack.yml",
+        "description": {
+         "text": "The QL pack definition file."
+        },
+        "properties": {
+         "tags": [
+          "CodeQL/LocalPackDefinitionFile"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "name": "codeql/cpp-all",
+      "semanticVersion": "12.1.0+c6baf479093fafc81d4655dc2014dc583360308e",
+      "locations": [
+       {
+        "uri": "file:///CODEQL/qlpacks/codeql/cpp-all/12.1.0/",
+        "description": {
+         "text": "The QL pack root directory."
+        },
+        "properties": {
+         "tags": [
+          "CodeQL/LocalPackRoot"
+         ]
+        }
+       },
+       {
+        "uri": "file:///CODEQL/qlpacks/codeql/cpp-all/12.1.0/qlpack.yml",
+        "description": {
+         "text": "The QL pack definition file."
+        },
+        "properties": {
+         "tags": [
+          "CodeQL/LocalPackDefinitionFile"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "invocations": [
+    {
+     "toolExecutionNotifications": [
+      {
+       "locations": [
+        {
+         "physicalLocation": {
+          "artifactLocation": {
+           "uri": "main.c",
+           "uriBaseId": "%SRCROOT%",
+           "index": 1
+          }
+         }
+        }
+       ],
+       "message": {
+        "text": ""
+       },
+       "level": "none",
+       "descriptor": {
+        "id": "cpp/baseline/expected-extracted-files",
+        "index": 0
+       },
+       "properties": {
+        "formattedMessage": {
+         "text": ""
+        }
+       }
+      },
+      {
+       "locations": [
+        {
+         "physicalLocation": {
+          "artifactLocation": {
+           "uri": "alloc.c",
+           "uriBaseId": "%SRCROOT%",
+           "index": 2
+          }
+         }
+        }
+       ],
+       "message": {
+        "text": ""
+       },
+       "level": "none",
+       "descriptor": {
+        "id": "cpp/baseline/expected-extracted-files",
+        "index": 0
+       },
+       "properties": {
+        "formattedMessage": {
+         "text": ""
+        }
+       }
+      },
+      {
+       "locations": [
+        {
+         "physicalLocation": {
+          "artifactLocation": {
+           "uri": "buffers.h",
+           "uriBaseId": "%SRCROOT%",
+           "index": 3
+          }
+         }
+        }
+       ],
+       "message": {
+        "text": ""
+       },
+       "level": "none",
+       "descriptor": {
+        "id": "cpp/baseline/expected-extracted-files",
+        "index": 0
+       },
+       "properties": {
+        "formattedMessage": {
+         "text": ""
+        }
+       }
+      },
+      {
+       "locations": [
+        {
+         "physicalLocation": {
+          "artifactLocation": {
+           "uri": "copy.c",
+           "uriBaseId": "%SRCROOT%",
+           "index": 0
+          }
+         }
+        }
+       ],
+       "message": {
+        "text": ""
+       },
+       "level": "none",
+       "descriptor": {
+        "id": "cpp/baseline/expected-extracted-files",
+        "index": 0
+       },
+       "properties": {
+        "formattedMessage": {
+         "text": ""
+        }
+       }
+      },
+      {
+       "message": {
+        "text": ""
+       },
+       "level": "none",
+       "timeUtc": "2026-09-19T18:42:21.498260100Z",
+       "descriptor": {
+        "id": "cli/file-coverage-baseline",
+        "index": 1
+       },
+       "properties": {
+        "attributes": {
+         "durationMilliseconds": 45
+        },
+        "visibility": {
+         "statusPage": false,
+         "telemetry": true
+        }
+       }
+      },
+      {
+       "message": {
+        "text": ""
+       },
+       "level": "none",
+       "timeUtc": "2026-09-19T18:42:21.500657271Z",
+       "descriptor": {
+        "id": "cli/platform",
+        "index": 2
+       },
+       "properties": {
+        "attributes": {
+         "arch": "amd64",
+         "name": "Linux",
+         "version": "6.18.44-fc-v37"
+        },
+        "visibility": {
+         "statusPage": false,
+         "telemetry": true
+        }
+       }
+      },
+      {
+       "message": {
+        "text": ""
+       },
+       "level": "none",
+       "timeUtc": "2026-09-19T18:42:21.508343038Z",
+       "descriptor": {
+        "id": "cli/build-mode",
+        "index": 3
+       },
+       "properties": {
+        "attributes": {
+         "buildMode": "none"
+        },
+        "visibility": {
+         "statusPage": false,
+         "telemetry": true
+        }
+       }
+      },
+      {
+       "message": {
+        "text": "C/C++ was extracted with build-mode set to 'none'. This means that all C/C++ source in the working directory will be scanned.\n\nIf you would prefer to analyse using a build command, see the manual[1].\n\n[1]: https://docs.github.com/en/enterprise-server/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/configuring-the-codeql-workflow-for-compiled-languages#adding-build-steps-for-a-compiled-language",
+        "markdown": "C/C++ was extracted with build-mode set to 'none'. This means that all C/C++ source in the working directory will be scanned.\n\nIf you would prefer to analyse using a build command, see the manual[1].\n\n[1]: https://docs.github.com/en/enterprise-server/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/configuring-the-codeql-workflow-for-compiled-languages#adding-build-steps-for-a-compiled-language"
+       },
+       "level": "note",
+       "timeUtc": "2026-09-19T18:42:22Z",
+       "descriptor": {
+        "id": "cpp/autobuilder/buildless/mode-active",
+        "index": 4
+       },
+       "properties": {
+        "visibility": {
+         "statusPage": true,
+         "telemetry": true
+        }
+       }
+      },
+      {
+       "message": {
+        "text": ""
+       },
+       "level": "note",
+       "timeUtc": "2026-09-19T18:42:22Z",
+       "descriptor": {
+        "id": "cpp/autobuilder/summary",
+        "index": 5
+       },
+       "properties": {
+        "attributes": {
+         "tried": []
+        },
+        "visibility": {
+         "statusPage": false,
+         "telemetry": true
+        }
+       }
+      },
+      {
+       "message": {
+        "text": "Internal telemetry for the C++ extractor.\n\nNo action needed.",
+        "markdown": "Internal telemetry for the C++ extractor.\n\nNo action needed."
+       },
+       "level": "note",
+       "timeUtc": "2026-09-19T18:42:22.257847Z",
+       "descriptor": {
+        "id": "cpp/extractor/platform",
+        "index": 6
+       },
+       "properties": {
+        "attributes": {
+         "armcc_version": 0,
+         "build_mode": "none",
+         "clang_version": 180103,
+         "compiler": "clang",
+         "compiler family": "Clang",
+         "gnu_version": 80100,
+         "microsoft_version": 1926,
+         "os": "linux",
+         "sizeof(int)": 4,
+         "sizeof(long long)": 8,
+         "sizeof(long)": 8,
+         "sizeof(nullptr)": 8,
+         "std_version": 201710
+        },
+        "visibility": {
+         "statusPage": false,
+         "telemetry": true
+        }
+       }
+      },
+      {
+       "message": {
+        "text": ""
+       },
+       "level": "note",
+       "timeUtc": "2026-09-19T18:42:21.605635433Z",
+       "descriptor": {
+        "id": "cpp/bmn/standalone-extraction-started",
+        "index": 7
+       },
+       "properties": {
+        "visibility": {
+         "statusPage": false,
+         "telemetry": true
+        }
+       }
+      },
+      {
+       "message": {
+        "text": ""
+       },
+       "level": "note",
+       "timeUtc": "2026-09-19T18:42:21.605707006Z",
+       "descriptor": {
+        "id": "cpp/bmn/overlay-information",
+        "index": 8
+       },
+       "properties": {
+        "attributes": {
+         "overlay_mode": "full",
+         "overlay_support_enabled": false
+        },
+        "visibility": {
+         "statusPage": false,
+         "telemetry": true
+        }
+       }
+      },
+      {
+       "message": {
+        "text": ""
+       },
+       "level": "note",
+       "timeUtc": "2026-09-19T18:42:21.605734711Z",
+       "descriptor": {
+        "id": "cpp/bmn/platform-information",
+        "index": 9
+       },
+       "properties": {
+        "attributes": {
+         "arch": "x86_64",
+         "family": "unix",
+         "num_cpus": 4,
+         "os": "linux"
+        },
+        "visibility": {
+         "statusPage": false,
+         "telemetry": true
+        }
+       }
+      },
+      {
+       "message": {
+        "text": ""
+       },
+       "level": "note",
+       "timeUtc": "2026-09-19T18:42:21.918892094Z",
+       "descriptor": {
+        "id": "cpp/bmn/compiler-information",
+        "index": 10
+       },
+       "properties": {
+        "attributes": {
+         "Clang C compiler version": "18.1.3",
+         "Clang C++ compiler version": "18.1.3",
+         "family": "Clang"
+        },
+        "visibility": {
+         "statusPage": false,
+         "telemetry": true
+        }
+       }
+      },
+      {
+       "message": {
+        "text": ""
+       },
+       "level": "note",
+       "timeUtc": "2026-09-19T18:42:21.925827022Z",
+       "descriptor": {
+        "id": "cpp/bmn/folder-scan-information",
+        "index": 11
+       },
+       "properties": {
+        "attributes": {
+         "folder_indexing_time_seconds": 0.00048725499073043466,
+         "include_directories_added": 0,
+         "missing_includes": 0,
+         "project_stats": {
+          "#all_files": 5,
+          "#header_files": 1,
+          "#source_files": 3
+         }
+        },
+        "visibility": {
+         "statusPage": false,
+         "telemetry": true
+        }
+       }
+      },
+      {
+       "message": {
+        "text": ""
+       },
+       "level": "note",
+       "timeUtc": "2026-09-19T18:42:22.310187644Z",
+       "descriptor": {
+        "id": "cpp/bmn/extraction-information",
+        "index": 12
+       },
+       "properties": {
+        "attributes": {
+         "extraction_cpu_time_seconds": 1.1011326313018799,
+         "extraction_status": {
+          "#errors": 0,
+          "#partial": 0,
+          "#success": 3,
+          "#total": 3,
+          "all_counts": {
+           "ExitCode: 0": 3
+          }
+         },
+         "slowest_extraction_args": [
+          "--mimic",
+          "/usr/bin/clang",
+          "-c",
+          "tests/fixtures/crossframe/main.c"
+         ],
+         "slowest_extraction_time_seconds": 0.38366326689720154,
+         "total_extraction_time_seconds": 0.38425302505493164
+        },
+        "visibility": {
+         "statusPage": false,
+         "telemetry": true
+        }
+       }
+      },
+      {
+       "message": {
+        "text": ""
+       },
+       "level": "note",
+       "timeUtc": "2026-09-19T18:42:22.310932037Z",
+       "descriptor": {
+        "id": "cpp/bmn/standalone-extraction-completed",
+        "index": 13
+       },
+       "properties": {
+        "attributes": {
+         "standalone_extraction_time_seconds": 0
+        },
+        "visibility": {
+         "statusPage": false,
+         "telemetry": true
+        }
+       }
+      },
+      {
+       "message": {
+        "text": "Internal telemetry for the C++ extractor.\n\nNo action needed.",
+        "markdown": "Internal telemetry for the C++ extractor.\n\nNo action needed."
+       },
+       "level": "note",
+       "timeUtc": "2026-09-19T18:42:22.375311Z",
+       "descriptor": {
+        "id": "cpp/extractor/summary",
+        "index": 14
+       },
+       "properties": {
+        "attributes": {
+         "cache-hits": 0,
+         "cache-misses": 3,
+         "compilers": [
+          {
+           "program": "clang",
+           "version": "Ubuntu clang version 18.1.3 (1ubuntu1)"
+          }
+         ],
+         "extractor-failures": 0,
+         "extractor-successes": 3,
+         "trap-caching": "disabled"
+        },
+        "visibility": {
+         "statusPage": false,
+         "telemetry": true
+        }
+       }
+      }
+     ],
+     "executionSuccessful": true
+    }
+   ],
+   "artifacts": [
+    {
+     "location": {
+      "uri": "copy.c",
+      "uriBaseId": "%SRCROOT%",
+      "index": 0
+     }
+    },
+    {
+     "location": {
+      "uri": "main.c",
+      "uriBaseId": "%SRCROOT%",
+      "index": 1
+     }
+    },
+    {
+     "location": {
+      "uri": "alloc.c",
+      "uriBaseId": "%SRCROOT%",
+      "index": 2
+     }
+    },
+    {
+     "location": {
+      "uri": "buffers.h",
+      "uriBaseId": "%SRCROOT%",
+      "index": 3
+     }
+    }
+   ],
+   "results": [
+    {
+     "ruleId": "cull/cpp/cwe-787/entry-reach",
+     "ruleIndex": 0,
+     "rule": {
+      "id": "cull/cpp/cwe-787/entry-reach",
+      "index": 0
+     },
+     "message": {
+      "text": "cull reachability: indexed store reachable from the public entry point [store_at](1)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "copy.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 14,
+         "startColumn": 5,
+         "endColumn": 23
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "b067dc0d15b2b61c:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     },
+     "codeFlows": [
+      {
+       "threadFlows": [
+        {
+         "locations": [
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "copy.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 12,
+              "startColumn": 30,
+              "endColumn": 35
+             }
+            },
+            "message": {
+             "text": "index"
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "copy.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 14,
+              "startColumn": 9,
+              "endColumn": 14
+             }
+            },
+            "message": {
+             "text": "index"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relatedLocations": [
+      {
+       "id": 1,
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "copy.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 12,
+         "startColumn": 30,
+         "endColumn": 35
+        }
+       },
+       "message": {
+        "text": "store_at"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "copy.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 12,
+         "startColumn": 30,
+         "endColumn": 35
+        }
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "copy.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 14,
+         "startColumn": 9,
+         "endColumn": 14
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/entry-reach",
+     "ruleIndex": 0,
+     "rule": {
+      "id": "cull/cpp/cwe-787/entry-reach",
+      "index": 0
+     },
+     "message": {
+      "text": "cull reachability: bulk reachable from the public entry point [copy_into](1).\ncull reachability: bulk reachable from the public entry point [copy_into](2).\ncull reachability: bulk reachable from the public entry point [copy_into](1)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "copy.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 9,
+         "startColumn": 5,
+         "endColumn": 11
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "a8bb2e6d7b480d2f:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     },
+     "codeFlows": [
+      {
+       "threadFlows": [
+        {
+         "locations": [
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "copy.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 7,
+              "startColumn": 39,
+              "endColumn": 42
+             }
+            },
+            "message": {
+             "text": "src"
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "copy.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 9,
+              "startColumn": 17,
+              "endColumn": 20
+             }
+            },
+            "message": {
+             "text": "src"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "threadFlows": [
+        {
+         "locations": [
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "copy.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 7,
+              "startColumn": 51,
+              "endColumn": 52
+             }
+            },
+            "message": {
+             "text": "n"
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "copy.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 9,
+              "startColumn": 22,
+              "endColumn": 23
+             }
+            },
+            "message": {
+             "text": "n"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "threadFlows": [
+        {
+         "locations": [
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "copy.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 7,
+              "startColumn": 39,
+              "endColumn": 42
+             }
+            },
+            "message": {
+             "text": "*src"
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "copy.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 9,
+              "startColumn": 17,
+              "endColumn": 20
+             }
+            },
+            "message": {
+             "text": "*src"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relatedLocations": [
+      {
+       "id": 1,
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "copy.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 7,
+         "startColumn": 39,
+         "endColumn": 42
+        }
+       },
+       "message": {
+        "text": "copy_into"
+       }
+      },
+      {
+       "id": 2,
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "copy.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 7,
+         "startColumn": 51,
+         "endColumn": 52
+        }
+       },
+       "message": {
+        "text": "copy_into"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "copy.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 7,
+         "startColumn": 39,
+         "endColumn": 42
+        }
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "copy.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 9,
+         "startColumn": 17,
+         "endColumn": 20
+        }
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "copy.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 7,
+         "startColumn": 51,
+         "endColumn": 52
+        }
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "copy.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 9,
+         "startColumn": 22,
+         "endColumn": 23
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/taint-path",
+     "ruleIndex": 1,
+     "rule": {
+      "id": "cull/cpp/cwe-787/taint-path",
+      "index": 1
+     },
+     "message": {
+      "text": "cull candidate: indexed store reached by an environment variable from [*call to getenv](1)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "copy.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 14,
+         "startColumn": 5,
+         "endColumn": 23
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "b067dc0d15b2b61c:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     },
+     "codeFlows": [
+      {
+       "threadFlows": [
+        {
+         "locations": [
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "main.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 1
+             },
+             "region": {
+              "startLine": 37,
+              "startColumn": 49,
+              "endColumn": 55
+             }
+            },
+            "message": {
+             "text": "*call to getenv"
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "main.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 1
+             },
+             "region": {
+              "startLine": 37,
+              "startColumn": 17,
+              "endColumn": 21
+             }
+            },
+            "message": {
+             "text": "call to atoi"
+            }
+           },
+           "taxa": [
+            {
+             "id": "TaintFunction",
+             "properties": {
+              "CodeQL/DataflowRole": "step"
+             }
+            }
+           ]
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "main.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 1
+             },
+             "region": {
+              "startLine": 38,
+              "startColumn": 19,
+              "endColumn": 24
+             }
+            },
+            "message": {
+             "text": "index"
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "copy.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 12,
+              "startColumn": 30,
+              "endColumn": 35
+             }
+            },
+            "message": {
+             "text": "index"
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "copy.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 14,
+              "startColumn": 9,
+              "endColumn": 14
+             }
+            },
+            "message": {
+             "text": "index"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relatedLocations": [
+      {
+       "id": 1,
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "main.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 1
+        },
+        "region": {
+         "startLine": 37,
+         "startColumn": 49,
+         "endColumn": 55
+        }
+       },
+       "message": {
+        "text": "*call to getenv"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "main.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 1
+        },
+        "region": {
+         "startLine": 37,
+         "startColumn": 49,
+         "endColumn": 55
+        }
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "copy.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 14,
+         "startColumn": 9,
+         "endColumn": 14
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/taint-path",
+     "ruleIndex": 1,
+     "rule": {
+      "id": "cull/cpp/cwe-787/taint-path",
+      "index": 1
+     },
+     "message": {
+      "text": "cull candidate: bulk reached by a command-line argument from [**argv](1).\ncull candidate: bulk reached by an environment variable from [*call to getenv](2)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "copy.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 9,
+         "startColumn": 5,
+         "endColumn": 11
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "a8bb2e6d7b480d2f:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     },
+     "codeFlows": [
+      {
+       "threadFlows": [
+        {
+         "locations": [
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "main.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 1
+             },
+             "region": {
+              "startLine": 42,
+              "startColumn": 27,
+              "endColumn": 31
+             }
+            },
+            "message": {
+             "text": "**argv"
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "main.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 1
+             },
+             "region": {
+              "startLine": 45,
+              "startColumn": 25,
+              "endColumn": 32
+             }
+            },
+            "message": {
+             "text": "*access to array"
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "main.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 1
+             },
+             "region": {
+              "startLine": 13,
+              "startColumn": 34,
+              "endColumn": 37
+             }
+            },
+            "message": {
+             "text": "*src"
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "main.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 1
+             },
+             "region": {
+              "startLine": 17,
+              "startColumn": 20,
+              "endColumn": 23
+             }
+            },
+            "message": {
+             "text": "*src"
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "copy.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 7,
+              "startColumn": 39,
+              "endColumn": 42
+             }
+            },
+            "message": {
+             "text": "*src"
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "copy.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 9,
+              "startColumn": 17,
+              "endColumn": 20
+             }
+            },
+            "message": {
+             "text": "*src"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "threadFlows": [
+        {
+         "locations": [
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "main.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 1
+             },
+             "region": {
+              "startLine": 16,
+              "startColumn": 56,
+              "endColumn": 62
+             }
+            },
+            "message": {
+             "text": "*call to getenv"
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "main.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 1
+             },
+             "region": {
+              "startLine": 16,
+              "startColumn": 16,
+              "endColumn": 87
+             }
+            },
+            "message": {
+             "text": "call to atoi"
+            }
+           },
+           "taxa": [
+            {
+             "id": "TaintFunction",
+             "properties": {
+              "CodeQL/DataflowRole": "step"
+             }
+            }
+           ]
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "main.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 1
+             },
+             "region": {
+              "startLine": 17,
+              "startColumn": 25,
+              "endColumn": 26
+             }
+            },
+            "message": {
+             "text": "n"
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "copy.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 7,
+              "startColumn": 51,
+              "endColumn": 52
+             }
+            },
+            "message": {
+             "text": "n"
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "copy.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 9,
+              "startColumn": 22,
+              "endColumn": 23
+             }
+            },
+            "message": {
+             "text": "n"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relatedLocations": [
+      {
+       "id": 1,
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "main.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 1
+        },
+        "region": {
+         "startLine": 42,
+         "startColumn": 27,
+         "endColumn": 31
+        }
+       },
+       "message": {
+        "text": "**argv"
+       }
+      },
+      {
+       "id": 2,
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "main.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 1
+        },
+        "region": {
+         "startLine": 16,
+         "startColumn": 56,
+         "endColumn": 62
+        }
+       },
+       "message": {
+        "text": "*call to getenv"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "main.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 1
+        },
+        "region": {
+         "startLine": 42,
+         "startColumn": 27,
+         "endColumn": 31
+        }
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "copy.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 9,
+         "startColumn": 17,
+         "endColumn": 20
+        }
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "main.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 1
+        },
+        "region": {
+         "startLine": 16,
+         "startColumn": 56,
+         "endColumn": 62
+        }
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "copy.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 9,
+         "startColumn": 22,
+         "endColumn": 23
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/taint-path",
+     "ruleIndex": 1,
+     "rule": {
+      "id": "cull/cpp/cwe-787/taint-path",
+      "index": 1
+     },
+     "message": {
+      "text": "cull candidate: cpy reached by buffer read by read from [read output argument](1)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "main.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 1
+        },
+        "region": {
+         "startLine": 29,
+         "startColumn": 9,
+         "endColumn": 15
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "445e447a5b07e4a2:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     },
+     "codeFlows": [
+      {
+       "threadFlows": [
+        {
+         "locations": [
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "main.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 1
+             },
+             "region": {
+              "startLine": 26,
+              "startColumn": 27,
+              "endColumn": 32
+             }
+            },
+            "message": {
+             "text": "read output argument"
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "main.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 1
+             },
+             "region": {
+              "startLine": 28,
+              "startColumn": 9,
+              "endColumn": 26
+             }
+            },
+            "message": {
+             "text": "... = ..."
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "main.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 1
+             },
+             "region": {
+              "startLine": 29,
+              "startColumn": 21,
+              "endColumn": 26
+             }
+            },
+            "message": {
+             "text": "*input"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relatedLocations": [
+      {
+       "id": 1,
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "main.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 1
+        },
+        "region": {
+         "startLine": 26,
+         "startColumn": 27,
+         "endColumn": 32
+        }
+       },
+       "message": {
+        "text": "read output argument"
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "main.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 1
+        },
+        "region": {
+         "startLine": 26,
+         "startColumn": 27,
+         "endColumn": 32
+        }
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "main.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 1
+        },
+        "region": {
+         "startLine": 29,
+         "startColumn": 21,
+         "endColumn": 26
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/alloc-provenance",
+     "ruleIndex": 2,
+     "rule": {
+      "id": "cull/cpp/cwe-787/alloc-provenance",
+      "index": 2
+     },
+     "message": {
+      "text": "{{\"role\": \"alloc-provenance\", \"dest\": \"dst\", \"write\": \"... = ...\", \"mechanism\": \"indexed store\", \"kind\": \"call to malloc\", \"size_expr\": \"16\", \"size_bytes\": 16, \"element_type\": \"char\", \"element_size\": 1, \"alloc_uri\": \"alloc.c\", \"alloc_line\": 16, \"alloc_function\": \"make_small_buffer\", \"sink_function\": \"store_at\", \"same_function\": false}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "copy.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 14,
+         "startColumn": 5,
+         "endColumn": 23
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "b067dc0d15b2b61c:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/alloc-provenance",
+     "ruleIndex": 2,
+     "rule": {
+      "id": "cull/cpp/cwe-787/alloc-provenance",
+      "index": 2
+     },
+     "message": {
+      "text": "{{\"role\": \"alloc-provenance\", \"dest\": \"dst\", \"write\": \"call to memcpy\", \"mechanism\": \"bulk\", \"kind\": \"call to malloc\", \"size_expr\": \"n\", \"size_bytes\": -1, \"element_type\": \"char\", \"element_size\": 1, \"alloc_uri\": \"alloc.c\", \"alloc_line\": 9, \"alloc_function\": \"make_buffer\", \"sink_function\": \"copy_into\", \"same_function\": false}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "copy.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 9,
+         "startColumn": 5,
+         "endColumn": 11
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "a8bb2e6d7b480d2f:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/alloc-provenance",
+     "ruleIndex": 2,
+     "rule": {
+      "id": "cull/cpp/cwe-787/alloc-provenance",
+      "index": 2
+     },
+     "message": {
+      "text": "{{\"role\": \"alloc-provenance\", \"dest\": \"input\", \"write\": \"call to read\", \"mechanism\": \"read\", \"kind\": \"local-array\", \"size_expr\": \"char\\[128\\]\", \"size_bytes\": 128, \"element_type\": \"char\", \"element_size\": 1, \"alloc_uri\": \"main.c\", \"alloc_line\": 25, \"alloc_function\": \"case_same_frame\", \"sink_function\": \"case_same_frame\", \"same_function\": true}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "main.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 1
+        },
+        "region": {
+         "startLine": 26,
+         "startColumn": 19,
+         "endColumn": 23
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "419ca79e3dd0bb41:1",
+      "primaryLocationStartColumnFingerprint": "14"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/alloc-provenance",
+     "ruleIndex": 2,
+     "rule": {
+      "id": "cull/cpp/cwe-787/alloc-provenance",
+      "index": 2
+     },
+     "message": {
+      "text": "{{\"role\": \"alloc-provenance\", \"dest\": \"input\", \"write\": \"... = ...\", \"mechanism\": \"indexed store\", \"kind\": \"local-array\", \"size_expr\": \"char\\[128\\]\", \"size_bytes\": 128, \"element_type\": \"char\", \"element_size\": 1, \"alloc_uri\": \"main.c\", \"alloc_line\": 25, \"alloc_function\": \"case_same_frame\", \"sink_function\": \"case_same_frame\", \"same_function\": true}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "main.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 1
+        },
+        "region": {
+         "startLine": 28,
+         "startColumn": 9,
+         "endColumn": 26
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "9912655f3ec28029:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/alloc-provenance",
+     "ruleIndex": 2,
+     "rule": {
+      "id": "cull/cpp/cwe-787/alloc-provenance",
+      "index": 2
+     },
+     "message": {
+      "text": "{{\"role\": \"alloc-provenance\", \"dest\": \"buf\", \"write\": \"call to strcpy\", \"mechanism\": \"cpy\", \"kind\": \"local-array\", \"size_expr\": \"char\\[64\\]\", \"size_bytes\": 64, \"element_type\": \"char\", \"element_size\": 1, \"alloc_uri\": \"main.c\", \"alloc_line\": 24, \"alloc_function\": \"case_same_frame\", \"sink_function\": \"case_same_frame\", \"same_function\": true}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "main.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 1
+        },
+        "region": {
+         "startLine": 29,
+         "startColumn": 9,
+         "endColumn": 15
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "445e447a5b07e4a2:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     }
+    }
+   ],
+   "columnKind": "utf16CodeUnits",
+   "properties": {
+    "semmle.formatSpecifier": "sarif-latest"
+   }
+  }
+ ]
+}

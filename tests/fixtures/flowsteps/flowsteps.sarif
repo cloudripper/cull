@@ -1,0 +1,1065 @@
+{
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "CodeQL",
+     "organization": "GitHub",
+     "semanticVersion": "2.25.6",
+     "notifications": [
+      {
+       "id": "cpp/baseline/expected-extracted-files",
+       "name": "cpp/baseline/expected-extracted-files",
+       "shortDescription": {
+        "text": "Expected extracted files"
+       },
+       "fullDescription": {
+        "text": "Files appearing in the source archive that are expected to be extracted."
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       },
+       "properties": {
+        "tags": [
+         "expected-extracted-files",
+         "telemetry"
+        ]
+       }
+      },
+      {
+       "id": "cli/file-coverage-baseline",
+       "name": "cli/file-coverage-baseline",
+       "shortDescription": {
+        "text": "File coverage baseline telemetry"
+       },
+       "fullDescription": {
+        "text": "File coverage baseline telemetry"
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       }
+      },
+      {
+       "id": "cli/platform",
+       "name": "cli/platform",
+       "shortDescription": {
+        "text": "Platform"
+       },
+       "fullDescription": {
+        "text": "Platform"
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       }
+      },
+      {
+       "id": "cpp/extractor/platform",
+       "name": "cpp/extractor/platform",
+       "shortDescription": {
+        "text": "C++ extractor platform telemetry"
+       },
+       "fullDescription": {
+        "text": "C++ extractor platform telemetry"
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       }
+      },
+      {
+       "id": "cpp/extractor/summary",
+       "name": "cpp/extractor/summary",
+       "shortDescription": {
+        "text": "C++ extractor telemetry"
+       },
+       "fullDescription": {
+        "text": "C++ extractor telemetry"
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       }
+      }
+     ],
+     "rules": [
+      {
+       "id": "cull/cpp/cwe-787/taint-steps",
+       "name": "cull/cpp/cwe-787/taint-steps",
+       "shortDescription": {
+        "text": "Steps from external input to a write's bounds (cull flow steps)"
+       },
+       "fullDescription": {
+        "text": "The data-flow steps from a read of external input to the index, length, offset or loop bound of a write cull models."
+       },
+       "defaultConfiguration": {
+        "enabled": true,
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "cull",
+         "external/cwe/cwe-787"
+        ],
+        "description": "The data-flow steps from a read of external input to the index, length, offset or loop bound of a write cull models.",
+        "id": "cull/cpp/cwe-787/taint-steps",
+        "kind": "path-problem",
+        "name": "Steps from external input to a write's bounds (cull flow steps)",
+        "precision": "medium",
+        "problem.severity": "warning"
+       }
+      },
+      {
+       "id": "cull/cpp/cwe-787/entry-steps",
+       "name": "cull/cpp/cwe-787/entry-steps",
+       "shortDescription": {
+        "text": "Steps from a public entry point to a write's bounds (cull flow steps)"
+       },
+       "fullDescription": {
+        "text": "The data-flow steps from a public or dispatched function's parameter to the index, length, offset or loop bound of a write cull models."
+       },
+       "defaultConfiguration": {
+        "enabled": true,
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "cull",
+         "external/cwe/cwe-787"
+        ],
+        "description": "The data-flow steps from a public or dispatched function's parameter to the index, length, offset or loop bound of a write cull models.",
+        "id": "cull/cpp/cwe-787/entry-steps",
+        "kind": "path-problem",
+        "name": "Steps from a public entry point to a write's bounds (cull flow steps)",
+        "precision": "low",
+        "problem.severity": "warning"
+       }
+      },
+      {
+       "id": "cull/cpp/cwe-787/entry-reach",
+       "name": "cull/cpp/cwe-787/entry-reach",
+       "shortDescription": {
+        "text": "Write reachable from a public entry point (cull reachability)"
+       },
+       "fullDescription": {
+        "text": "Whether attacker data can reach this write by CALLING this code, rather than by this code reading input itself. This is the library threat model, and without it a library has no measurable attack surface at all."
+       },
+       "defaultConfiguration": {
+        "enabled": true,
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "cull",
+         "external/cwe/cwe-787"
+        ],
+        "description": "Whether attacker data can reach this write by CALLING this code,\n              rather than by this code reading input itself. This is the\n              library threat model, and without it a library has no measurable\n              attack surface at all.",
+        "id": "cull/cpp/cwe-787/entry-reach",
+        "kind": "problem",
+        "name": "Write reachable from a public entry point (cull reachability)",
+        "precision": "low",
+        "problem.severity": "warning",
+        "security-severity": "8.0"
+       }
+      },
+      {
+       "id": "cull/cpp/cwe-787/call-edge",
+       "name": "cull/cpp/cwe-787/call-edge",
+       "shortDescription": {
+        "text": "Call graph edges (cull reachability from declared entry points)"
+       },
+       "fullDescription": {
+        "text": "One edge per (caller, callee) pair the database resolves statically. Cull walks these from the entry points a consumer declares (`cull scan --entry LLVMFuzzerTestOneInput`) to mark the functions a harness can reach. Evidence, not an alert."
+       },
+       "defaultConfiguration": {
+        "enabled": true,
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "cull",
+         "external/cwe/cwe-787"
+        ],
+        "description": "One edge per (caller, callee) pair the database resolves\n              statically. Cull walks these from the entry points a consumer\n              declares (`cull scan --entry LLVMFuzzerTestOneInput`) to mark\n              the functions a harness can reach. Evidence, not an alert.",
+        "id": "cull/cpp/cwe-787/call-edge",
+        "kind": "problem",
+        "name": "Call graph edges (cull reachability from declared entry points)",
+        "precision": "low",
+        "problem.severity": "recommendation"
+       }
+      },
+      {
+       "id": "cull/cpp/cwe-787/taint-path",
+       "name": "cull/cpp/cwe-787/taint-path",
+       "shortDescription": {
+        "text": "Write whose bounds external input decides (cull reachability)"
+       },
+       "fullDescription": {
+        "text": "A write cull models whose index, length, offset or loop bound is reached by external input: a read of a file, socket or argument, a byte read, the fuzz harness' data, or a member some store fills with input. This orders cull's list; it decides nothing."
+       },
+       "defaultConfiguration": {
+        "enabled": true,
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "cull",
+         "external/cwe/cwe-787"
+        ],
+        "description": "A write cull models whose index, length, offset or loop bound\n              is reached by external input: a read of a file, socket or\n              argument, a byte read, the fuzz harness' data, or a member some\n              store fills with input. This orders cull's list; it decides\n              nothing.",
+        "id": "cull/cpp/cwe-787/taint-path",
+        "kind": "problem",
+        "name": "Write whose bounds external input decides (cull reachability)",
+        "precision": "medium",
+        "problem.severity": "warning",
+        "security-severity": "9.3"
+       }
+      },
+      {
+       "id": "cull/cpp/cwe-787/write-evidence",
+       "name": "cull/cpp/cwe-787/write-evidence",
+       "shortDescription": {
+        "text": "Write evidence for cull's layer 2 (one JSON object per write)"
+       },
+       "fullDescription": {
+        "text": "Everything cull's arithmetic needs about a write, read from the database instead of from the function's text: the destination decomposed into an object and a byte offset, that object's capacity (declared array, allocation size, trailing member), the extent of the write, the comparisons that dominate it, the type of every symbol involved, and the range analysis' bounds. This is evidence for cull's layer 2, not an alert."
+       },
+       "defaultConfiguration": {
+        "enabled": true,
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "cull",
+         "external/cwe/cwe-787"
+        ],
+        "description": "Everything cull's arithmetic needs about a write, read from the\n              database instead of from the function's text: the destination\n              decomposed into an object and a byte offset, that object's\n              capacity (declared array, allocation size, trailing member), the\n              extent of the write, the comparisons that dominate it, the type\n              of every symbol involved, and the range analysis' bounds. This\n              is evidence for cull's layer 2, not an alert.",
+        "id": "cull/cpp/cwe-787/write-evidence",
+        "kind": "problem",
+        "name": "Write evidence for cull's layer 2 (one JSON object per write)",
+        "precision": "low",
+        "problem.severity": "recommendation"
+       }
+      }
+     ]
+    },
+    "extensions": [
+     {
+      "name": "cull/cpp-cwe787",
+      "semanticVersion": "0.4.0+d15030b5e0f7dbcc934e6015e0608c6903d2f019"
+     },
+     {
+      "name": "codeql/cpp-all",
+      "semanticVersion": "10.2.0+1a82a682e9750929a11872d8456ff91e90fc6352"
+     }
+    ]
+   },
+   "results": [
+    {
+     "ruleId": "cull/cpp/cwe-787/taint-steps",
+     "message": {
+      "text": "{{\"operand\": \"n\", \"source\": \"read output argument\", \"reachability\": \"input\"}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "flow.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 17,
+         "startColumn": 5,
+         "endColumn": 13
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "9ce9be08c7613f01:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     },
+     "codeFlows": [
+      {
+       "threadFlows": [
+        {
+         "locations": [
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "flow.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 15,
+              "startColumn": 18,
+              "endColumn": 21
+             }
+            },
+            "message": {
+             "text": "read output argument"
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "flow.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 16,
+              "startColumn": 5,
+              "endColumn": 30
+             }
+            },
+            "message": {
+             "text": "... = ..."
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "flow.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 17,
+              "startColumn": 25,
+              "endColumn": 26
+             }
+            },
+            "message": {
+             "text": "n"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "flow.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 15,
+         "startColumn": 18,
+         "endColumn": 21
+        }
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "flow.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 17,
+         "startColumn": 25,
+         "endColumn": 26
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/taint-steps",
+     "message": {
+      "text": "{{\"operand\": \"n\", \"source\": \"read output argument\", \"reachability\": \"input\"}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "flow.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 18,
+         "startColumn": 5,
+         "endColumn": 16
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "94af36785e9af406:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     },
+     "codeFlows": [
+      {
+       "threadFlows": [
+        {
+         "locations": [
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "flow.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 15,
+              "startColumn": 18,
+              "endColumn": 21
+             }
+            },
+            "message": {
+             "text": "read output argument"
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "flow.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 16,
+              "startColumn": 5,
+              "endColumn": 30
+             }
+            },
+            "message": {
+             "text": "... = ..."
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "flow.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 18,
+              "startColumn": 10,
+              "endColumn": 11
+             }
+            },
+            "message": {
+             "text": "n"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "flow.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 15,
+         "startColumn": 18,
+         "endColumn": 21
+        }
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "flow.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 18,
+         "startColumn": 10,
+         "endColumn": 11
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/taint-steps",
+     "message": {
+      "text": "{{\"operand\": \"len\", \"source\": \"read output argument\", \"reachability\": \"input\"}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "flow.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 7,
+         "startColumn": 5,
+         "endColumn": 11
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "3e2afca379933f5f:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     },
+     "codeFlows": [
+      {
+       "threadFlows": [
+        {
+         "locations": [
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "flow.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 15,
+              "startColumn": 18,
+              "endColumn": 21
+             }
+            },
+            "message": {
+             "text": "read output argument"
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "flow.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 16,
+              "startColumn": 5,
+              "endColumn": 30
+             }
+            },
+            "message": {
+             "text": "... = ..."
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "flow.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 17,
+              "startColumn": 25,
+              "endColumn": 26
+             }
+            },
+            "message": {
+             "text": "n"
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "flow.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 5,
+              "startColumn": 57,
+              "endColumn": 60
+             }
+            },
+            "message": {
+             "text": "len"
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "flow.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 7,
+              "startColumn": 22,
+              "endColumn": 25
+             }
+            },
+            "message": {
+             "text": "len"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "flow.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 15,
+         "startColumn": 18,
+         "endColumn": 21
+        }
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "flow.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 7,
+         "startColumn": 22,
+         "endColumn": 25
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/entry-steps",
+     "message": {
+      "text": "{{\"operand\": \"n\", \"source\": \"n\", \"reachability\": \"entry-point\"}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "flow.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 25,
+         "startColumn": 5,
+         "endColumn": 11
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "934edf00785d9b59:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     },
+     "codeFlows": [
+      {
+       "threadFlows": [
+        {
+         "locations": [
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "flow.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 22,
+              "startColumn": 48,
+              "endColumn": 49
+             }
+            },
+            "message": {
+             "text": "n"
+            }
+           }
+          },
+          {
+           "location": {
+            "physicalLocation": {
+             "artifactLocation": {
+              "uri": "flow.c",
+              "uriBaseId": "%SRCROOT%",
+              "index": 0
+             },
+             "region": {
+              "startLine": 25,
+              "startColumn": 22,
+              "endColumn": 23
+             }
+            },
+            "message": {
+             "text": "n"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "relatedLocations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "flow.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 22,
+         "startColumn": 48,
+         "endColumn": 49
+        }
+       }
+      },
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "flow.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 25,
+         "startColumn": 22,
+         "endColumn": 23
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/entry-reach",
+     "message": {
+      "text": "cull reachability: a caller of the public API or of a dispatched function decides the bounds of this bulk."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "flow.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 25,
+         "startColumn": 5,
+         "endColumn": 11
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "934edf00785d9b59:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/call-edge",
+     "message": {
+      "text": "{{\"role\": \"call-edge\", \"caller\": \"reader\", \"caller_path\": \"flow.c\", \"callee\": \"copy_len\", \"callee_path\": \"flow.c\", \"how\": \"direct\"}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "flow.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 10,
+         "startColumn": 5,
+         "endColumn": 11
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "7b9181eeb88eb707:1",
+      "primaryLocationStartColumnFingerprint": "4"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/taint-path",
+     "message": {
+      "text": "cull reachability: external input decides the bounds of this callee."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "flow.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 17,
+         "startColumn": 5,
+         "endColumn": 13
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "9ce9be08c7613f01:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/taint-path",
+     "message": {
+      "text": "cull reachability: external input decides the bounds of this indexed store."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "flow.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 18,
+         "startColumn": 5,
+         "endColumn": 16
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "94af36785e9af406:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/taint-path",
+     "message": {
+      "text": "cull reachability: external input decides the bounds of this bulk."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "flow.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 7,
+         "startColumn": 5,
+         "endColumn": 11
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "3e2afca379933f5f:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"bulk\", \"callee\": \"memcpy\", \"sink_text\": \"memcpy(tmp, src, n)\", \"function\": \"api_put\", \"function_line\": 22, \"function_end_line\": 28, \"path\": \"flow.c\", \"line\": 25, \"col\": 5, \"dest_expr\": \"tmp\", \"base_expr\": \"tmp\", \"base_kind\": \"local\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[{{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 16, \"elem_size\": 1, \"decl\": \"tmp: char\\[16\\]\", \"trailing\": false, \"same_function\": true}}\\], \"capacity_symbols\": \\[\\], \"length_expr\": \"n\", \"length_bounds\": null, \"length_symbols\": \\[{{\"name\": \"n\", \"type\": \"unsigned long\", \"size\": 8, \"unsigned\": true}}\\], \"source_expr\": null, \"index_expr\": null, \"index_bounds\": null, \"index_symbols\": \\[\\], \"store_size\": null, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "flow.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 25,
+         "startColumn": 5,
+         "endColumn": 11
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "934edf00785d9b59:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"indexed store\", \"callee\": \"\", \"sink_text\": \"dst\\[0\\] = ...\", \"function\": \"api_put\", \"function_line\": 22, \"function_end_line\": 28, \"path\": \"flow.c\", \"line\": 26, \"col\": 5, \"dest_expr\": \"dst\", \"base_expr\": \"dst\", \"base_kind\": \"parameter\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[\\], \"capacity_symbols\": \\[\\], \"length_expr\": null, \"length_bounds\": null, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": \"0\", \"index_bounds\": {{\"lower\": 0, \"upper\": 0, \"type_size\": 4, \"unsigned\": false}}, \"index_symbols\": \\[\\], \"store_size\": 1, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "flow.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 26,
+         "startColumn": 5,
+         "endColumn": 20
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "bfd87dbe00487d6d:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"read\", \"callee\": \"read\", \"sink_text\": \"read(fd, hdr, 4)\", \"function\": \"reader\", \"function_line\": 10, \"function_end_line\": 20, \"path\": \"flow.c\", \"line\": 15, \"col\": 9, \"dest_expr\": \"hdr\", \"base_expr\": \"hdr\", \"base_kind\": \"local\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[{{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 4, \"elem_size\": 1, \"decl\": \"hdr: char\\[4\\]\", \"trailing\": false, \"same_function\": true}}\\], \"capacity_symbols\": \\[\\], \"length_expr\": \"4\", \"length_bounds\": {{\"lower\": 4, \"upper\": 4, \"type_size\": 8, \"unsigned\": true}}, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": null, \"index_bounds\": null, \"index_symbols\": \\[\\], \"store_size\": null, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "flow.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 15,
+         "startColumn": 9,
+         "endColumn": 13
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "79156b0b9efda97d:1",
+      "primaryLocationStartColumnFingerprint": "4"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"callee\", \"callee\": \"copy_len\", \"contract\": \"copy_len hands it into memcpy\", \"sink_text\": \"copy_len(body, hdr, n)\", \"function\": \"reader\", \"function_line\": 10, \"function_end_line\": 20, \"path\": \"flow.c\", \"line\": 17, \"col\": 5, \"dest_expr\": \"body\", \"base_expr\": \"body\", \"base_kind\": \"local\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[{{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 64, \"elem_size\": 1, \"decl\": \"body: char\\[64\\]\", \"trailing\": false, \"same_function\": true}}\\], \"capacity_symbols\": \\[\\], \"length_expr\": \"n\", \"length_bounds\": null, \"length_symbols\": \\[{{\"name\": \"n\", \"type\": \"unsigned char\", \"size\": 1, \"unsigned\": true}}\\], \"source_expr\": null, \"index_expr\": null, \"index_bounds\": null, \"index_symbols\": \\[\\], \"store_size\": null, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "flow.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 17,
+         "startColumn": 5,
+         "endColumn": 13
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "9ce9be08c7613f01:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"indexed store\", \"callee\": \"\", \"sink_text\": \"body\\[n\\] = ...\", \"function\": \"reader\", \"function_line\": 10, \"function_end_line\": 20, \"path\": \"flow.c\", \"line\": 18, \"col\": 5, \"dest_expr\": \"body\", \"base_expr\": \"body\", \"base_kind\": \"local\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[{{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 64, \"elem_size\": 1, \"alloc_type\": \"char\", \"base_type\": \"char\", \"decl\": \"body: char\\[64\\]\", \"trailing\": false, \"same_function\": true, \"base_offset\": 0}}, {{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 64, \"elem_size\": 1, \"decl\": \"body: char\\[64\\]\", \"trailing\": false, \"same_function\": true}}\\], \"capacity_symbols\": \\[\\], \"length_expr\": null, \"length_bounds\": null, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": \"n\", \"index_bounds\": null, \"index_symbols\": \\[{{\"name\": \"n\", \"type\": \"unsigned char\", \"size\": 1, \"unsigned\": true}}\\], \"store_size\": 1, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "flow.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 18,
+         "startColumn": 5,
+         "endColumn": 16
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "94af36785e9af406:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"bulk\", \"callee\": \"memcpy\", \"sink_text\": \"memcpy(dst, src, len)\", \"function\": \"copy_len\", \"function_line\": 5, \"function_end_line\": 8, \"path\": \"flow.c\", \"line\": 7, \"col\": 5, \"dest_expr\": \"dst\", \"base_expr\": \"dst\", \"base_kind\": \"parameter\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[{{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 64, \"elem_size\": 1, \"alloc_type\": \"char\", \"base_type\": \"char\", \"decl\": \"body: char\\[64\\]\", \"trailing\": false, \"same_function\": false, \"base_offset\": 0}}\\], \"capacity_symbols\": \\[\\], \"length_expr\": \"len\", \"length_bounds\": null, \"length_symbols\": \\[{{\"name\": \"len\", \"type\": \"unsigned long\", \"size\": 8, \"unsigned\": true}}\\], \"source_expr\": null, \"index_expr\": null, \"index_bounds\": null, \"index_symbols\": \\[\\], \"store_size\": null, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "flow.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 7,
+         "startColumn": 5,
+         "endColumn": 11
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "3e2afca379933f5f:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     }
+    }
+   ],
+   "columnKind": "utf16CodeUnits",
+   "properties": {
+    "semmle.formatSpecifier": "sarif-latest"
+   }
+  }
+ ]
+}

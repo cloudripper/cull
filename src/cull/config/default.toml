@@ -1,0 +1,63 @@
+# cull-core's built-in configuration.
+#
+# Every entry can be overridden: a later configuration (a cull.packs entry
+# point, CULL_CONFIG, CULL_PACKS, or --config) that declares a pack with the
+# same name replaces it, and `default = false` there turns a default pack off.
+# See docs/extending.md.
+#
+# `file:` paths here are relative to this file. `cull fetch` copies them into
+# the home like any other source.
+
+# GitHub's standard suites, declared as dependencies of the
+# `cull/standard-suites` pack (qlpacks/standard/qlpack.yml) and imported from
+# there. They are not copied into this repository.
+[[packs]]
+name = "cpp-security-extended"
+source = "file:../qlpacks/standard"
+path = "cpp-security-extended.qls"
+kind = "candidates"
+language = "cpp"
+default = true
+
+[[packs]]
+name = "java-security-extended"
+source = "file:../qlpacks/standard"
+path = "java-security-extended.qls"
+kind = "candidates"
+language = "java"
+default = true
+
+# The other published suites; run on request with --extra-queries NAME.
+[[packs]]
+name = "cpp-code-scanning"
+source = "file:../qlpacks/standard"
+path = "cpp-code-scanning.qls"
+kind = "candidates"
+language = "cpp"
+
+[[packs]]
+name = "cpp-security-experimental"
+source = "file:../qlpacks/standard"
+path = "cpp-security-experimental.qls"
+kind = "candidates"
+language = "cpp"
+
+[[packs]]
+name = "cpp-security-and-quality"
+source = "file:../qlpacks/standard"
+path = "cpp-security-and-quality.qls"
+kind = "candidates"
+language = "cpp"
+
+[[packs]]
+name = "java-security-and-quality"
+source = "file:../qlpacks/standard"
+path = "java-security-and-quality.qls"
+kind = "candidates"
+language = "java"
+
+# A small example pack: three well-known bug classes. Its qlpack.yml says how
+# cull runs it (the cull: block); examples/vulnerable-sample trips all three.
+[[packs]]
+name = "example-cpp"
+source = "file:../qlpacks/example-cpp"

@@ -1,0 +1,10 @@
+cull-core
+Copyright 2026 cloudripper
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+cull-core does not include or redistribute the CodeQL CLI, the CodeQL
+bundle, or GitHub's CodeQL query packs. The standard security suites it runs
+(codeql/cpp-queries, codeql/java-queries) are declared as pack dependencies
+in src/cull/qlpacks/standard/qlpack.yml and resolved by CodeQL at analysis
+time; their use is governed by GitHub's own license terms for CodeQL.

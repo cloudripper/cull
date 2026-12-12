@@ -1,0 +1,28 @@
+# The tests' configuration: every evidence family reads the stub pack, and
+# the built-in candidate packs do not run unless a test names one.
+[[packs]]
+name = "evidence-stub"
+source = "file:pack"
+kind = "evidence"
+families = ["CWE-787", "CWE-416", "CWE-476", "CWE-190"]
+
+[[packs]]
+name = "cpp-security-extended"
+source = "file:../../../src/cull/qlpacks/standard"
+path = "cpp-security-extended.qls"
+kind = "candidates"
+language = "cpp"
+default = false
+
+[[packs]]
+name = "java-security-extended"
+source = "file:../../../src/cull/qlpacks/standard"
+path = "java-security-extended.qls"
+kind = "candidates"
+language = "java"
+default = false
+
+[[packs]]
+name = "example-cpp"
+source = "file:../../../src/cull/qlpacks/example-cpp"
+default = false

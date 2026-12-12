@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.eggs/
+.pytest_cache/
+
+# CodeQL working state
+.codeql/
+codeql-pack.lock.yml
+*.qlx
+
+# the sample's build output
+examples/vulnerable-sample/unpack

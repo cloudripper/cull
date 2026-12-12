@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cull-core"
+version = "1.0.0"
+description = "Memory-safety findings for C and C++ from CodeQL query packs: settled by arithmetic where it can, ranked with reasons where it cannot. Packs and front-end plugins load from configuration."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "Apache-2.0"}
+keywords = ["sast", "static-analysis", "codeql", "memory-safety", "c", "cpp", "sarif"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance",
+]
+# The grammar's ABI must be one the binding accepts: tree-sitter-c 0.23.5 and
+# later carry ABI 15, which tree-sitter reads from 0.25, and 0.25 needs Python
+# 3.10. On 3.9 both stay on the ABI 14 line.
+dependencies = [
+  "tree-sitter>=0.25; python_version >= '3.10'",
+  "tree-sitter-c>=0.23; python_version >= '3.10'",
+  "tree-sitter>=0.23,<0.25; python_version < '3.10'",
+  "tree-sitter-c>=0.23,<0.23.5; python_version < '3.10'",
+  "tomli>=1.1; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+# Layer 3 only.  Without it the scanner runs offline and reports every refused
+# candidate as UNDETERMINED; it never substitutes a number for a missing answer.
+jev = ["typesafe-sdk"]
+
+[project.scripts]
+cull = "cull.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# The built-in configuration and the packs it names are package data, so an
+# installed wheel runs them away from a checkout.
+[tool.setuptools.package-data]
+cull = ["config/*.toml",
+        "qlpacks/*/*.ql", "qlpacks/*/*.qll", "qlpacks/*/*.qls", "qlpacks/*/*.yml"]

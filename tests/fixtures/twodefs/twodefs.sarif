@@ -1,0 +1,335 @@
+{
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "CodeQL",
+     "organization": "GitHub",
+     "semanticVersion": "2.25.6",
+     "notifications": [
+      {
+       "id": "cpp/baseline/expected-extracted-files",
+       "name": "cpp/baseline/expected-extracted-files",
+       "shortDescription": {
+        "text": "Expected extracted files"
+       },
+       "fullDescription": {
+        "text": "Files appearing in the source archive that are expected to be extracted."
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       },
+       "properties": {
+        "tags": [
+         "expected-extracted-files",
+         "telemetry"
+        ]
+       }
+      },
+      {
+       "id": "cli/file-coverage-baseline",
+       "name": "cli/file-coverage-baseline",
+       "shortDescription": {
+        "text": "File coverage baseline telemetry"
+       },
+       "fullDescription": {
+        "text": "File coverage baseline telemetry"
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       }
+      },
+      {
+       "id": "cli/platform",
+       "name": "cli/platform",
+       "shortDescription": {
+        "text": "Platform"
+       },
+       "fullDescription": {
+        "text": "Platform"
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       }
+      },
+      {
+       "id": "cpp/extractor/platform",
+       "name": "cpp/extractor/platform",
+       "shortDescription": {
+        "text": "C++ extractor platform telemetry"
+       },
+       "fullDescription": {
+        "text": "C++ extractor platform telemetry"
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       }
+      },
+      {
+       "id": "cpp/extractor/summary",
+       "name": "cpp/extractor/summary",
+       "shortDescription": {
+        "text": "C++ extractor telemetry"
+       },
+       "fullDescription": {
+        "text": "C++ extractor telemetry"
+       },
+       "defaultConfiguration": {
+        "enabled": true
+       }
+      }
+     ],
+     "rules": [
+      {
+       "id": "cull/cpp/cwe-476/null-evidence",
+       "name": "cull/cpp/cwe-476/null-evidence",
+       "shortDescription": {
+        "text": "Null dereference evidence (cull layer 2)"
+       },
+       "fullDescription": {
+        "text": "One object per (dereference of a local pointer, definition of that pointer that may be null) where the definition reaches the dereference with no non-null check between: a null literal (CWE-476) or the result of a call that may return null (CWE-690). `every` says whether each definition that reaches the dereference is a null literal, `direct` whether this function dereferences it rather than a callee. Evidence for cull's layer 2, not an alert."
+       },
+       "defaultConfiguration": {
+        "enabled": true,
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "cull",
+         "external/cwe/cwe-476",
+         "external/cwe/cwe-690"
+        ],
+        "description": "One object per (dereference of a local pointer, definition of\n              that pointer that may be null) where the definition reaches\n              the dereference with no non-null check between: a null literal\n              (CWE-476) or the result of a call that may return null\n              (CWE-690). `every` says whether each definition that reaches\n              the dereference is a null literal, `direct` whether this\n              function dereferences it rather than a callee. Evidence for\n              cull's layer 2, not an alert.",
+        "id": "cull/cpp/cwe-476/null-evidence",
+        "kind": "problem",
+        "name": "Null dereference evidence (cull layer 2)",
+        "precision": "low",
+        "problem.severity": "recommendation"
+       }
+      },
+      {
+       "id": "cull/cpp/cwe-787/write-evidence",
+       "name": "cull/cpp/cwe-787/write-evidence",
+       "shortDescription": {
+        "text": "Write evidence for cull's layer 2 (one JSON object per write)"
+       },
+       "fullDescription": {
+        "text": "Everything cull's arithmetic needs about a write, read from the database instead of from the function's text: the destination decomposed into an object and a byte offset, that object's capacity (declared array, allocation size, trailing member), the extent of the write, the comparisons that dominate it, the type of every symbol involved, and the range analysis' bounds. This is evidence for cull's layer 2, not an alert."
+       },
+       "defaultConfiguration": {
+        "enabled": true,
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "cull",
+         "external/cwe/cwe-787"
+        ],
+        "description": "Everything cull's arithmetic needs about a write, read from the\n              database instead of from the function's text: the destination\n              decomposed into an object and a byte offset, that object's\n              capacity (declared array, allocation size, trailing member), the\n              extent of the write, the comparisons that dominate it, the type\n              of every symbol involved, and the range analysis' bounds. This\n              is evidence for cull's layer 2, not an alert.",
+        "id": "cull/cpp/cwe-787/write-evidence",
+        "kind": "problem",
+        "name": "Write evidence for cull's layer 2 (one JSON object per write)",
+        "precision": "low",
+        "problem.severity": "recommendation"
+       }
+      }
+     ]
+    }
+   },
+   "results": [
+    {
+     "ruleId": "cull/cpp/cwe-476/null-evidence",
+     "ruleIndex": 0,
+     "rule": {
+      "id": "cull/cpp/cwe-476/null-evidence",
+      "index": 0
+     },
+     "message": {
+      "text": "{{\"role\": \"null-evidence\", \"path\": \"twice.c\", \"line\": 26, \"col\": 11, \"function\": \"probe\", \"function_line\": 19, \"function_end_line\": 27, \"var\": \"q\", \"use_text\": \"* ...\", \"kind\": \"literal\", \"source_line\": 22, \"source_text\": \"0\", \"callee\": \"\", \"every\": true, \"direct\": true, \"checked_elsewhere\": false}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "twice.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 26,
+         "startColumn": 11,
+         "endColumn": 12
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "4833dd911ee52a90:1",
+      "primaryLocationStartColumnFingerprint": "8"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-476/null-evidence",
+     "ruleIndex": 0,
+     "rule": {
+      "id": "cull/cpp/cwe-476/null-evidence",
+      "index": 0
+     },
+     "message": {
+      "text": "{{\"role\": \"null-evidence\", \"path\": \"twice.c\", \"line\": 13, \"col\": 11, \"function\": \"probe\", \"function_line\": 6, \"function_end_line\": 14, \"var\": \"q\", \"use_text\": \"* ...\", \"kind\": \"literal\", \"source_line\": 9, \"source_text\": \"0\", \"callee\": \"\", \"every\": false, \"direct\": true, \"checked_elsewhere\": false}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "twice.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 13,
+         "startColumn": 11,
+         "endColumn": 12
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "d38878a86f431156:1",
+      "primaryLocationStartColumnFingerprint": "8"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "ruleIndex": 1,
+     "rule": {
+      "id": "cull/cpp/cwe-787/write-evidence",
+      "index": 1
+     },
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"indexed store\", \"callee\": \"\", \"sink_text\": \"tag\\[i\\] = ...\", \"function\": \"probe\", \"function_line\": 19, \"function_end_line\": 27, \"path\": \"twice.c\", \"line\": 23, \"col\": 3, \"dest_expr\": \"tag\", \"base_expr\": \"tag\", \"base_kind\": \"local\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[{{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 8, \"elem_size\": 1, \"decl\": \"tag: char\\[8\\]\", \"trailing\": false, \"same_function\": true}}\\], \"capacity_symbols\": \\[\\], \"length_expr\": null, \"length_bounds\": null, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": \"i\", \"index_bounds\": null, \"index_symbols\": \\[{{\"name\": \"i\", \"type\": \"int\", \"size\": 4, \"unsigned\": false}}\\], \"store_size\": 1, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "twice.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 23,
+         "startColumn": 3,
+         "endColumn": 13
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "4a3cf62ca20cf3ef:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "ruleIndex": 1,
+     "rule": {
+      "id": "cull/cpp/cwe-787/write-evidence",
+      "index": 1
+     },
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"indexed load\", \"callee\": \"\", \"sink_text\": \"tag\\[0\\]\", \"function\": \"probe\", \"function_line\": 19, \"function_end_line\": 27, \"path\": \"twice.c\", \"line\": 26, \"col\": 15, \"dest_expr\": \"tag\", \"base_expr\": \"tag\", \"base_kind\": \"local\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[{{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 8, \"elem_size\": 1, \"decl\": \"tag: char\\[8\\]\", \"trailing\": false, \"same_function\": true}}\\], \"capacity_symbols\": \\[\\], \"length_expr\": null, \"length_bounds\": null, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": \"0\", \"index_bounds\": null, \"index_symbols\": \\[\\], \"store_size\": 1, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "twice.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 26,
+         "startColumn": 15,
+         "endColumn": 21
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "4833dd911ee52a90:1",
+      "primaryLocationStartColumnFingerprint": "12"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "ruleIndex": 1,
+     "rule": {
+      "id": "cull/cpp/cwe-787/write-evidence",
+      "index": 1
+     },
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"indexed store\", \"callee\": \"\", \"sink_text\": \"buf\\[i\\] = ...\", \"function\": \"probe\", \"function_line\": 6, \"function_end_line\": 14, \"path\": \"twice.c\", \"line\": 10, \"col\": 3, \"dest_expr\": \"buf\", \"base_expr\": \"buf\", \"base_kind\": \"local\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[{{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 4, \"elem_size\": 1, \"decl\": \"buf: char\\[4\\]\", \"trailing\": false, \"same_function\": true}}\\], \"capacity_symbols\": \\[\\], \"length_expr\": null, \"length_bounds\": null, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": \"i\", \"index_bounds\": null, \"index_symbols\": \\[{{\"name\": \"i\", \"type\": \"int\", \"size\": 4, \"unsigned\": false}}\\], \"store_size\": 1, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "twice.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 10,
+         "startColumn": 3,
+         "endColumn": 13
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "4e10f955e8a2c7de:1",
+      "primaryLocationStartColumnFingerprint": "0"
+     }
+    },
+    {
+     "ruleId": "cull/cpp/cwe-787/write-evidence",
+     "ruleIndex": 1,
+     "rule": {
+      "id": "cull/cpp/cwe-787/write-evidence",
+      "index": 1
+     },
+     "message": {
+      "text": "{{\"role\": \"write-evidence\", \"kind\": \"indexed load\", \"callee\": \"\", \"sink_text\": \"buf\\[0\\]\", \"function\": \"probe\", \"function_line\": 6, \"function_end_line\": 14, \"path\": \"twice.c\", \"line\": 13, \"col\": 15, \"dest_expr\": \"buf\", \"base_expr\": \"buf\", \"base_kind\": \"local\", \"offset_expr\": \"0\", \"offset_symbols\": \\[\\], \"capacities\": \\[{{\"kind\": \"declared-array\", \"storage\": \"stack\", \"cap_bytes\": 4, \"elem_size\": 1, \"decl\": \"buf: char\\[4\\]\", \"trailing\": false, \"same_function\": true}}\\], \"capacity_symbols\": \\[\\], \"length_expr\": null, \"length_bounds\": null, \"length_symbols\": \\[\\], \"source_expr\": null, \"index_expr\": \"0\", \"index_bounds\": null, \"index_symbols\": \\[\\], \"store_size\": 1, \"guards\": \\[\\], \"relations\": \\[\\]}}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "twice.c",
+         "uriBaseId": "%SRCROOT%",
+         "index": 0
+        },
+        "region": {
+         "startLine": 13,
+         "startColumn": 15,
+         "endColumn": 21
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "primaryLocationLineHash": "d38878a86f431156:1",
+      "primaryLocationStartColumnFingerprint": "12"
+     }
+    }
+   ],
+   "columnKind": "utf16CodeUnits",
+   "properties": {
+    "semmle.formatSpecifier": "sarif-latest"
+   }
+  }
+ ]
+}

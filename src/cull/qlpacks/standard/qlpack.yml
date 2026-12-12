@@ -1,0 +1,10 @@
+# GitHub's standard CodeQL query packs, as dependencies. Nothing from them is
+# copied here: the suites below import theirs by reference, and CodeQL
+# resolves the packs from its bundle or from the registry
+# (`codeql pack install` in this directory fetches them when the bundle does
+# not carry them).
+name: cull/standard-suites
+version: 1.0.0
+dependencies:
+  codeql/cpp-queries: "*"
+  codeql/java-queries: "*"
